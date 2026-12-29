@@ -44,7 +44,9 @@ SOURCE_INFO = {
 # Mudanças de cobertura/metodologia que afetam séries e contagens (data ISO, texto).
 # Notas de mudança de cobertura/metodologia, exibidas no painel: [("AAAA-MM-DD", "texto"), ...].
 # Registre aqui mudanças que tornem dias diferentes não comparáveis (bairro incluído, fonte nova etc.).
-METHOD_NOTES: list[tuple[str, str]] = []
+METHOD_NOTES: list[tuple[str, str]] = [
+    ("2026-12-29", "Vila Olímpia incluída; totais somados não são comparáveis com os dias anteriores."),
+]
 
 
 def ppm2(d: dict) -> float | None:
