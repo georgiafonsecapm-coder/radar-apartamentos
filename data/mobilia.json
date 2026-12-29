@@ -2336,6 +2336,9 @@
 "r": "mobiliado",
 "boa": true
 },
+"quintoandar:895951882": {
+"r": "vazio"
+},
 "quintoandar:895955535": {
 "r": "mobiliado",
 "boa": false
@@ -8793,5 +8796,9 @@
 },
 "zap:2929463558": {
 "r": "vazio"
+},
+"zap:2929465415": {
+"r": "mobiliado",
+"boa": true
 }
 }
