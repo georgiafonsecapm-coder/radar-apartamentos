@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 29/12/2026 23:02 UTC · 2518 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 29/12/2026 23:16 UTC · 2519 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1392)
 
@@ -1399,7 +1399,7 @@ Atualizado em 29/12/2026 23:02 UTC · 2518 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 131 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894544012/comprar) |
 | Vila Nova Conceição | 125 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635323/comprar) |
 
-## Aluguel (1126)
+## Aluguel (1127)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -1836,6 +1836,7 @@ Atualizado em 29/12/2026 23:02 UTC · 2518 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 112 m² | R$ 16.200/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2923331749/) |
 | Itaim Bibi | 128 m² | R$ 16.200/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-128m2-id-2923498425/) |
 | Vila Olímpia | 130 m² | R$ 16.250/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-130m2-id-2924607374/) |
+| Vila Olímpia | 125 m² | R$ 16.250/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-3-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-125m2-id-2923570912/) |
 | Itaim Bibi | 170 m² | R$ 16.263/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895922030) |
 | Vila Nova Conceição | 136 m² | R$ 16.299/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-136m2-id-2919537236/) |
 | Vila Olímpia | 134 m² | R$ 16.300/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-1-quarto-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-134m2-id-2927946539/) |
