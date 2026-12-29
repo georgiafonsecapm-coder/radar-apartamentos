@@ -104,3 +104,65 @@ def test_dashboard_merges_copies_and_accents(tmp_path, monkeypatch):
     r, other = sorted(data["listings"], key=lambda r: r["address"])
     assert r["also"] and r["furnished"] and r["photo_furnished"] == "mobiliado" and r["photo_good"] and r["photo_checked"]
     assert not other["photo_checked"] and "photos" not in other
+
+
+def test_only_furnished_rent_alerts(tmp_path, monkeypatch):
+    """so_mobiliados: [aluguel]: aluguel vazio, em dúvida ou sem fotos não avisa (novo, queda); fotos ainda não vistas esperam a
+    próxima coleta; compra segue avisando tudo."""
+    from datetime import datetime, timezone
+    from imoveis import __main__ as app, dashboard, details
+    from imoveis.common import Config, Listing
+    cfg = Config(neighborhoods=["Itaim Bibi"], max_rent=30_000, max_sale=3_000_000, immediate=("aluguel",), digest=("venda",),
+                 digest_hour=8, highlight=True, highlight_kinds=("mobiliado",), furnished_only=("aluguel",), price_drop_pct=5)
+    for name in ("STATE", "CURRENT", "REPORT"):
+        monkeypatch.setattr(app, name, tmp_path / name)
+    for name in ("CATALOG", "HISTORY", "OUTPUT"):
+        monkeypatch.setattr(dashboard, name, tmp_path / name)
+    monkeypatch.setattr(app.Config, "load", classmethod(lambda c: cfg))
+    monkeypatch.setattr(details, "fetch_description", lambda http, l: "Lindo, mobiliado" if l.id.endswith("texto") else None)
+    monkeypatch.setattr(app.mobilia.Analyzer, "run", lambda self, ls, s: 0)
+    cache = {f"zap:{b}{k}": {"r": r} for b in "av" for k, r in
+             {"mob": "mobiliado", "vazio": "vazio", "duvida": "incerto", "texto": "incerto", "cai_vazio": "vazio", "cai_mob": "mobiliado"}.items()}
+    monkeypatch.setattr(app.mobilia.Analyzer, "_load", staticmethod(lambda: dict(cache)))
+    clock = {"t": datetime(2026, 12, 29, 15, tzinfo=app.SP)}
+    monkeypatch.setattr(app, "now_sp", lambda: clock["t"])
+    monkeypatch.setattr(app, "now", lambda: clock["t"].astimezone(timezone.utc).isoformat(timespec="seconds"))
+    sent = []
+    monkeypatch.setattr(app.Notifier, "send", lambda self, subj, items, footer="": sent.append(subj + "\n" + "\n".join(t for t, _ in items)))
+    names = ["mob", "vazio", "duvida", "texto", "semfoto", "espera"]
+
+    def L(b, k, f=1.0):
+        rent = b == "a"
+        price = (10_000 if rent else 2_000_000) + 10 * len(k)
+        return Listing("zap", b + k, f"https://z/{b}{k}#", "aluguel" if rent else "venda", neighborhood="Itaim Bibi", address=f"Rua {b}{k} 1",
+                       area=150, price=price * f, total_monthly=price * f if rent else None, bedrooms=3, photos=["x"] if k == "espera" else [])
+    base = [L(b, k) for b in "av" for k in ("cai_vazio", "cai_mob")]
+    later = [L(b, k, 0.8) for b in "av" for k in ("cai_vazio", "cai_mob")] + [L(b, k) for b in "av" for k in names]
+    batches = iter([{"zap": base}] + [{"zap": later}] * 4)
+    monkeypatch.setattr(app, "collect", lambda c, s: (next(batches), {}))
+    found = lambda b: {k for k in names + ["cai_vazio", "cai_mob"] if f"https://z/{b}{k}#" in "\n".join(sent)}
+    app.run(); sent.clear(); app.run()
+    assert found("a") == {"mob", "texto", "cai_mob"}
+    sent.clear(); app.run()
+    assert not sent
+    cache["zap:aespera"] = {"r": "mobiliado"}          # fotos vistas depois: avisa, uma vez
+    app.run()
+    assert found("a") == {"espera"}
+    sent.clear(); clock["t"] = datetime(2026, 12, 30, 8, 20, tzinfo=app.SP); app.run()
+    assert found("a") == set() and found("v") == {*names, "cai_vazio", "cai_mob"}   # resumo de compra: sem a regra
+    assert json.loads(dashboard.OUTPUT.read_text())["criteria"]["furnished_only"] == ["aluguel"]
+
+
+def test_digest_drops_items_queued_before_the_rule():
+    from imoveis import __main__ as app
+    from imoveis.common import Config
+    item = lambda k, **kw: dict(kind="novo", key=k, business="aluguel", nb="Itaim Bibi", area=150, price=1e4, old=None, url=f"https://z/{k}#",
+                                addr="", bedrooms=3, source="zap", pct=None, scope=None, median=None, listed=True, **kw)
+    items = [item("a", tags=["piscina no prédio"]), item("b", tags=["fotos com mobília"]), item("c", tags=[], furnished=True)]
+    out = "\n".join(t for t, _ in app.digest_messages("2026-12-30", items, Config(["Itaim Bibi"], furnished_only=("aluguel",)))[1])
+    assert "z/a#" not in out and "z/b#" in out and "z/c#" in out
+
+
+def test_config_only_furnished():
+    from imoveis.common import Config
+    assert Config.load().furnished_only == ("aluguel",)

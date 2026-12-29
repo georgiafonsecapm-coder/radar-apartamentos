@@ -216,7 +216,7 @@ def build(cfg: Config, state: dict, results: dict[str, list[Listing]], errors: d
             "min_area": cfg.min_area,
             "businesses": cfg.businesses,
             "max_sale": cfg.max_sale,
-            "max_rent": cfg.max_rent,
+            "max_rent": cfg.max_rent, "furnished_only": list(cfg.furnished_only),
             "area_polygon": cfg.area_polygon,
         },
         "sources": sources,

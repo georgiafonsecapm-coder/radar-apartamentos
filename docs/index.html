@@ -738,7 +738,7 @@ table.sens td.cell { text-align: right; min-width: 70px; }
           <dt>Duplicados</dt><dd>Anúncios com mesmo negócio, bairro, rua (sem número), área (m² inteiros) e preço são tratados como o mesmo imóvel: contam uma vez, com o anúncio ativo visto primeiro como principal e os demais listados como “outros anúncios” (+N na coluna Fonte). Leilões e anúncios sem rua não são agrupados.</dd>
           <dt>Queda de preço</dt><dd>Redução do preço pedido entre duas coletas (no aluguel, do valor total).</dd>
           <dt>Saiu do ar</dt><dd>Anúncio ausente das coletas por 24 h (ZAP e Viva Real: 7 dias, porque só a janela mais recente é lida). Pode ser venda, locação, retirada ou saída da janela coletada — não é confirmação de negócio fechado.</dd>
-          <dt>Mobília</dt><dd>“Mobiliado” é o que o anúncio informa. “Fotos com mobília” é uma análise automática de até 12 fotos por anúncio: os móveis podem ser do morador atual ou de uma simulação, então confirme com o corretor se ficam. Se as fotos mostram o imóvel vazio, a marca do anúncio é desconsiderada. “Aparenta ser boa” é só um palpite da análise. Num teste com 28 anúncios conferidos a olho, as fotos acharam 14 dos 18 com móveis e nenhum vazio passou por mobiliado.</dd>
+          <dt>Mobília</dt><dd>Em Aluguel o painel mostra só mobiliados quando <code>so_mobiliados</code> inclui aluguel no <code>config.yaml</code>. “Mobiliado” é o que o anúncio informa. “Fotos com mobília” é uma análise automática de até 12 fotos por anúncio: os móveis podem ser do morador atual ou de uma simulação, então confirme com o corretor se ficam. Se as fotos mostram o imóvel vazio, a marca do anúncio é desconsiderada. “Aparenta ser boa” é só um palpite da análise. Num teste com 28 anúncios conferidos a olho, as fotos acharam 14 dos 18 com móveis e nenhum vazio passou por mobiliado.</dd>
           <dt>No orçamento</dt><dd id="defBudget"></dd>
           <dt>Variação no período</dt><dd>Sempre retrato a retrato: o retrato diário mais recente contra o mais próximo do início do período (mesma regra de cálculo nas duas pontas). Indisponível quando o histórico não cobre o período ou com filtro de quartos ou de mobília (o histórico não guarda essa abertura). Com os dois bairros, a mediana combinada é a média das medianas ponderada pelo nº de anúncios — uma aproximação, por isso pode diferir levemente da mediana exibida no indicador.</dd>
         </dl>
@@ -848,6 +848,9 @@ const SHORT = { "Vila Nova Conceição": "V. N. Conceição" };
 const furn = r => r.photo_furnished === "vazio" ? null : r.furnished ? "anuncio" : r.photo_furnished === "mobiliado" ? "fotos" : null;
 const furnTxt = r => { const g = r.photo_good ? " · aparenta ser boa" : "";
   return furn(r) === "anuncio" ? (r.photo_furnished ? "mobiliado, visto nas fotos" + g : "mobiliado, segundo o anúncio") : furn(r) ? "fotos com mobília" + g : r.photo_furnished === "vazio" ? "vazio nas fotos" : null; };
+// Mobília em vigor: a escolhida ou, nos negócios de so_mobiliados (config.yaml), no mínimo "só mobiliados"
+const furnOnly = (business = F.business) => !!DATA.criteria.furnished_only?.includes(business);
+const mob = business => F.mob || (furnOnly(business) ? "sim" : "");
 const FURN_F = { sim: "só mobiliados", anuncio: "mobiliado no anúncio" };
 /** Destaques informados pelo portal (comodidades da busca e andar). */
 const feats = r => [r.air_conditioning && "ar-condicionado", r.free_view && "vista livre", r.pool && (r.pool === "apto" ? "piscina privativa" : "piscina no prédio"), r.bbq && (r.bbq === "apto" ? "churrasqueira na varanda" : "churrasqueira no prédio"), furnTxt(r), r.floor >= 10 && `${r.floor}º andar`].filter(Boolean);
@@ -909,11 +912,12 @@ function toggleMark(kind, r) {
   store.set("fav", FAV); store.set("hide", HIDE); renderTable();
 }
 const isGone = r => !r.active && inPeriod(r.last_seen);
-function baseFilter(r, { business = F.business, ignoreBairro = false, ignoreBudget = false } = {}) {
+function baseFilter(r, { business = F.business, ignoreBairro = false, ignoreBudget = false, ignoreMob = false } = {}) {
   if (business && r.business !== business) return false;
   if (!ignoreBairro && F.bairro !== "todos" && r.neighborhood !== F.bairro) return false;
   if (F.quartos && (r.bedrooms || 0) < F.quartos) return false;
-  if (F.mob && !(F.mob === "anuncio" ? furn(r) === "anuncio" : furn(r))) return false;
+  const fm = ignoreMob ? "" : mob(r.business);
+  if (fm && !(fm === "anuncio" ? furn(r) === "anuncio" : furn(r))) return false;
   if (F.budget && !ignoreBudget && r.in_budget === false) return false;
   if (F.area && POLY && !r._inArea) return false;
   return true;
@@ -1541,7 +1545,7 @@ function renderAlerts() {
 }
 function activeFilterText() {
   const c = DATA.criteria, cap = F.business === "aluguel" ? c.max_rent : c.max_sale;
-  return [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : F.bairro, F.quartos ? F.quartos + "+ quartos" : "qualquer nº de quartos", ...(F.mob ? [FURN_F[F.mob]] : []),
+  return [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : F.bairro, F.quartos ? F.quartos + "+ quartos" : "qualquer nº de quartos", ...(mob() ? [FURN_F[mob()]] : []),
     F.budget ? `só orçamento (≤ ${FMT.brlc(cap)}${F.business === "aluguel" ? "/mês" : ""})` : "sem filtro de orçamento", ...(F.area && POLY ? ["só na minha área"] : []), periodLabel()].join(" · ");
 }
 function renderFilters() {
@@ -1555,10 +1559,10 @@ function renderFilters() {
     });
   });
   $("#fq").value = String(F.quartos);
-  $("#fm").value = F.mob || "";
-  { const keep = F.mob; F.mob = "";
-    const wait = keep === "sim" ? DATA.listings.filter(r => r.active && !r.photo_checked && !furn(r) && baseFilter(r)).length : 0;
-    F.mob = keep; $("#fmNote").textContent = wait ? `(${FMT.int(wait)} com fotos ainda não analisadas ficam de fora)` : ""; }
+  $("#fm").value = mob();
+  $("#fm").options[0].disabled = furnOnly();
+  { const wait = mob() === "sim" ? DATA.listings.filter(r => r.active && !r.photo_checked && !furn(r) && baseFilter(r, { ignoreMob: true })).length : 0;
+    $("#fmNote").textContent = wait ? `(${FMT.int(wait)} com fotos ainda não analisadas ficam de fora)` : ""; }
   $("#fb").checked = !!F.budget;
   $("#fa").checked = !!F.area;
   if (POLY) {
@@ -1573,7 +1577,7 @@ function renderFilters() {
   $("#activeFilters").replaceChildren(h("span", { class: "flabel" }, "Filtros ativos:"),
     ...activeFilterText().split(" · ").map(t => h("span", { class: "tag" }, t)),
     h("button", { class: "btn sm", type: "button", disabled: !changed || null, onclick: () => { Object.assign(F, DEFAULT_F); PAGE = 0; update(); } }, "Restaurar padrão"));
-  $("#fToggleSum").textContent = [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : SHORT[F.bairro] || F.bairro, F.quartos ? F.quartos + "+ qts" : "", FURN_F[F.mob] || "", F.budget ? "no orçamento" : "", F.area && POLY ? "minha área" : "", periodLabel()].filter(Boolean).join(" · ");
+  $("#fToggleSum").textContent = [BUSINESS[F.business], F.bairro === "todos" ? "todos os bairros" : SHORT[F.bairro] || F.bairro, F.quartos ? F.quartos + "+ qts" : "", FURN_F[mob()] || "", F.budget ? "no orçamento" : "", F.area && POLY ? "minha área" : "", periodLabel()].filter(Boolean).join(" · ");
 }
 
 /* =====================================================================
@@ -1606,8 +1610,8 @@ function renderKPIs() {
   const inBud = market.filter(r => r.in_budget !== false).length;
   const last = histDates().at(-1);
   // Variação sempre retrato a retrato (mesma regra de cálculo nas duas pontas). O histórico não abre por quartos.
-  const noBase = F.quartos || F.mob ? `variação indisponível com filtro de ${F.quartos ? "quartos" : "mobília"} (histórico não guarda essa abertura)` : `sem base de comparação (histórico desde ${FMT.date(dayISO(histDates()[0]))})`;
-  const cmpOk = bd && !F.quartos && !F.mob;
+  const noBase = F.quartos || mob() ? `variação indisponível com filtro de ${F.quartos ? "quartos" : "mobília"} (histórico não guarda essa abertura)` : `sem base de comparação (histórico desde ${FMT.date(dayISO(histDates()[0]))})`;
+  const cmpOk = bd && !F.quartos && !mob();
   $("#kpis").replaceChildren(
     kpi("Novos anúncios", FMT.int(filt.filter(r => !r.initial && sinceRef(r.first_seen)).length), "", prevTxt, `${FMT.int(filt.filter(isNew).length)} nos ${periodLabel()}`),
     kpi("Quedas de preço", FMT.int(drops.length), "", periodLabel() + " · anúncios ativos", drops.length ? `mediana ${FMT.pct(median(drops.map(d => d.pct)))} · maior ${FMT.pct(Math.min(...drops.map(d => d.pct)))}` : "nenhuma queda registrada no período"),
@@ -1623,7 +1627,7 @@ function renderScatter() {
   const rows = DATA.listings.filter(r => r.active && baseFilter(r));
   const market = DATA.listings.filter(r => r.active && baseFilter(r, { ignoreBudget: true }));
   $("#scTitle").textContent = `${priceLabel()} × área útil`;
-  $("#scSub").textContent = `${priceUnit()} × m² · anúncios ativos em ${FMT.dateTime(DATA.updated_at)} · ${BUSINESS[F.business]} · ${F.bairro === "todos" ? "todos os bairros" : F.bairro}${F.budget ? " · só orçamento" : ""}${F.mob ? " · " + FURN_F[F.mob] : ""}`;
+  $("#scSub").textContent = `${priceUnit()} × m² · anúncios ativos em ${FMT.dateTime(DATA.updated_at)} · ${BUSINESS[F.business]} · ${F.bairro === "todos" ? "todos os bairros" : F.bairro}${F.budget ? " · só orçamento" : ""}${mob() ? " · " + FURN_F[mob()] : ""}`;
   const r = scatter($("#scatter"), rows, market);
   if (hadFocus) $("#scatter svg rect[tabindex]")?.focus();
   $("#scLegend").replaceChildren(...nbsSel().map(nb => h("span", {}, h("span", { class: "sw", style: `background:${COLOR[nb]}` }), SHORT[nb] || nb)),
@@ -1701,7 +1705,7 @@ function renderCompare() {
   const rows = DATA.listings.filter(r => r.active && baseFilter(r, { ignoreBairro: true }));
   const groups = NBS.map(nb => { const v = rows.filter(r => r.neighborhood === nb).map(m2).filter(Boolean); return { label: SHORT[nb] || nb, full: nb, color: COLOR[nb], n: v.length, med: median(v), p25: quantile(v, .25), p75: quantile(v, .75) }; });
   $("#cmpTitle").textContent = `${m2Label()} mediano por bairro`;
-  $("#cmpSub").textContent = `${m2Unit()}${F.business === "aluguel" ? " (aluguel + cond. + IPTU)" : ""} · anúncios ativos em ${FMT.dateTime(DATA.updated_at)} · ${BUSINESS[F.business]}${F.quartos ? " · " + F.quartos + "+ quartos" : ""}${F.budget ? " · só orçamento" : ""}${F.mob ? " · " + FURN_F[F.mob] : ""} · escala a partir de zero`;
+  $("#cmpSub").textContent = `${m2Unit()}${F.business === "aluguel" ? " (aluguel + cond. + IPTU)" : ""} · anúncios ativos em ${FMT.dateTime(DATA.updated_at)} · ${BUSINESS[F.business]}${F.quartos ? " · " + F.quartos + "+ quartos" : ""}${F.budget ? " · só orçamento" : ""}${mob() ? " · " + FURN_F[mob()] : ""} · escala a partir de zero`;
   compareBars($("#compare"), groups, v => FMT.brl(v));
   LEGENDS.compare = [{ kind: "line", color: "var(--ink)", text: "traço = 1º–3º quartil" }];
 }
@@ -1713,7 +1717,7 @@ function heatData() {
 function renderHeat() {
   const { cols, cells } = heatData();
   $("#heatTitle").textContent = `${m2Label()} mediano por bairro e nº de quartos`;
-  $("#heatSub").textContent = `${m2Unit()} · ${BUSINESS[F.business]} · anúncios ativos${F.budget ? " · só orçamento" : ""}${F.mob ? " · " + FURN_F[F.mob] : ""}${F.quartos ? " · " + F.quartos + "+ quartos" : ""}`;
+  $("#heatSub").textContent = `${m2Unit()} · ${BUSINESS[F.business]} · anúncios ativos${F.budget ? " · só orçamento" : ""}${mob() ? " · " + FURN_F[mob()] : ""}${F.quartos ? " · " + F.quartos + "+ quartos" : ""}`;
   const vals = cells.flat().filter(c => c.n >= 5 && c.med).map(c => c.med), lo = Math.min(...vals), hi = Math.max(...vals);
   const step = v => vals.length < 2 || hi === lo ? 2 : Math.min(5, Math.floor((v - lo) / (hi - lo) * 5.999));
   const cell = c => {
