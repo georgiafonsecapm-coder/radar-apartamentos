@@ -134360,6 +134360,8 @@
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 4,
+  "photo_furnished": null,
+  "photo_good": null,
   "pool": "predio",
   "price": 25000.0,
   "rounds": null,
