@@ -23,8 +23,8 @@ def test_judge_needs_two_furnished_photos():
 
 def test_photo_urls_from_portals_and_not_saved():
     item = {"listing": {"id": "1", "unitTypes": ["APARTMENT"], "usableAreas": [150],
-                        "medias": [{"type": "VIDEO", "url": "v"}] + [{"type": "IMAGE", "url": f"https://x/{{action}}/{{width}}x{{height}}/{i}/{{description}}.jpg"} for i in range(30)],
-                        "pricingInfos": [{"businessType": "RENTAL", "price": "10000"}], "address": {"neighborhood": "Vila Olímpia"}}}
+                        "pricingInfos": [{"businessType": "RENTAL", "price": "10000"}], "address": {"neighborhood": "Vila Olímpia"}},
+            "medias": [{"type": "VIDEO", "url": "v"}] + [{"type": "IMAGE", "url": f"https://x/{{action}}/{{width}}x{{height}}/{i}/{{description}}.jpg"} for i in range(30)]}
     z = grupozap.parse_listing(item, "zap", "aluguel")
     assert len(z.photos) == mobilia.MAX_PHOTOS and z.photos[0] == "https://x/fit-in/870x707/0/foto.jpg" and "/27/" in z.photos[-1]
     q = quintoandar.parse_house({"id": 7, "area": 150, "type": "Apartamento", "rentPrice": 9000, "forRent": True, "imageList": ["a.jpg"]}, "aluguel")

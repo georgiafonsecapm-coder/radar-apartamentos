@@ -1557,7 +1557,7 @@ function renderFilters() {
   $("#fq").value = String(F.quartos);
   $("#fm").value = F.mob || "";
   { const keep = F.mob; F.mob = "";
-    const wait = keep ? DATA.listings.filter(r => r.active && !r.photo_checked && !furn(r) && baseFilter(r)).length : 0;
+    const wait = keep === "sim" ? DATA.listings.filter(r => r.active && !r.photo_checked && !furn(r) && baseFilter(r)).length : 0;
     F.mob = keep; $("#fmNote").textContent = wait ? `(${FMT.int(wait)} com fotos ainda não analisadas ficam de fora)` : ""; }
   $("#fb").checked = !!F.budget;
   $("#fa").checked = !!F.area;

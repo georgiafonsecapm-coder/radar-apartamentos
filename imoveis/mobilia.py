@@ -128,7 +128,7 @@ class Analyzer:
         except Exception as e:
             self.broken = True
             print(f"[aviso] fotos: {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
-        print(f"fotos: {n} anúncios analisados em {time.time() - t0:.0f}s; {len(todo) - n} na fila")
+        print(f"fotos: {n} anúncios analisados em {time.time() - t0:.0f}s; {len({unit(l.key) for l in todo} - set(self.cache))} na fila")
         return n
 
     def apply(self, listings: list[Listing]) -> None:

@@ -21,7 +21,7 @@ for s, ls in groups.items():
 a = mobilia.Analyzer(Http(0, 0), {})
 CHECK = set("895882239 895911533 895953824 895415160 893926457 893675078 893228906 895196528 895950947 895141991 895923774 895941210 895934943 895934930".split())
 known = [l for l in groups["quintoandar"] if l.id in CHECK]
-pick = known + groups["zap"][:12] + groups["vivareal"][:6] + groups["quintoandar"][:12]
+pick = groups["zap"][:16] + groups["vivareal"][:4] + known[:3]
 a.run(pick, 120)
 a.apply(pick)
 for l in dict.fromkeys(l.key for l in pick):
