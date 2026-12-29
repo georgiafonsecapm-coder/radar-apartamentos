@@ -85,6 +85,7 @@ def parse_house(h: dict, business: str) -> Listing | None:
         lon=to_float((h.get("location") or {}).get("lon")),
         air_conditioning=True if "AR_CONDICIONADO" in (h.get("amenities") or []) else None,
         free_view=True if "VISTA_LIVRE" in (h.get("amenities") or []) else None,
+        furnished=True if len(FURNITURE & set(h.get("amenities") or [])) >= 2 else None,
         **_leisure(set(h.get("amenities") or []), set(h.get("installations") or [])),
     )
 
@@ -102,6 +103,11 @@ def _leisure(unit: set, condo: set) -> dict:
     elif "CHURRASQUEIRA" in condo:
         out["bbq"] = "predio"
     return out
+
+
+# Mobiliado: a marca isFurnished do portal não serve (sondagem de 29/12/2026: ~2/3 dos marcados à venda na Vila Olímpia não
+# listam sofá, cama nem mesa). Vale o que está listado: pelo menos dois destes móveis.
+FURNITURE = {"SOFA", "CAMA_DE_CASAL", "MESAS_E_CADEIRAS_DE_JANTAR"}
 
 
 def viewports(neighborhood: str) -> list[dict]:

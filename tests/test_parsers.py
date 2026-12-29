@@ -1164,6 +1164,10 @@ def test_chosen_highlights_and_furnished():
     item = {"listing": {"id": "1", "unitTypes": ["APARTMENT"], "usableAreas": [150], "amenities": ["FURNISHED"],
                         "pricingInfos": [{"businessType": "RENTAL", "price": "10000"}], "address": {"neighborhood": "Vila Olímpia"}}}
     assert grupozap.parse_listing(item, "zap", "aluguel").furnished is True
+    from imoveis.sources import quintoandar
+    h = {"id": 7, "area": 150, "type": "Apartamento", "rentPrice": 9000, "forRent": True, "isFurnished": True}
+    assert quintoandar.parse_house({**h, "amenities": ["SOFA"]}, "aluguel").furnished is None   # a marca do portal não basta
+    assert quintoandar.parse_house({**h, "amenities": ["SOFA", "CAMA_DE_CASAL"]}, "aluguel").furnished is True
 
 
 def test_digest_lists_new_and_respects_area_per_business():
