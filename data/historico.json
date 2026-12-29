@@ -1070,8 +1070,8 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Vila Nova Conceição": {
-    "n": 584,
-    "ppm2": 164.2,
+    "n": 585,
+    "ppm2": 164.25,
     "price": 24000
    },
    "aluguel|Itaim Bibi": {
@@ -1080,8 +1080,8 @@
     "price": 16250
    },
    "venda|Vila Nova Conceição": {
-    "n": 1203,
-    "ppm2": 27461.14,
+    "n": 1204,
+    "ppm2": 27464.76,
     "price": 5375000
    },
    "aluguel|Vila Olímpia": {
