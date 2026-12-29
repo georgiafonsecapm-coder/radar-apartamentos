@@ -138,7 +138,7 @@ def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list
     auctions = [x for x in items if x.get("business") == "leilao"]
     items = [x for x in items if x.get("business") != "leilao"]
     # Critério de área vigente na hora do envio (o resumo acumula o dia; o limite pode ter mudado no meio)
-    items = [x for x in items if not cfg.alert_min_area or not x.get("area") or x["area"] >= cfg.alert_min_area]
+    items = [x for x in items if not x.get("area") or x["area"] >= cfg.alert_area(x.get("business") or "venda")]
     new = [x for x in items if x["kind"] == "novo"]
     drops = [x for x in items if x["kind"] == "queda"]
     lim = -(cfg.bargain_pct or 0) / 100
@@ -149,13 +149,15 @@ def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list
         by_nb[x["nb"]] = by_nb.get(x["nb"], 0) + 1
     cap = f", até {brl(cfg.max_sale)}" if cfg.max_sale else ""
     head = (f"{len(new)} anúncio{'s' if len(new) != 1 else ''} novo{'s' if len(new) != 1 else ''} de compra "
-            f"({cfg.alert_min_area:.0f} m² ou mais{cap})" + (": " + " · ".join(f"{k} {v}" for k, v in sorted(by_nb.items(), key=lambda kv: -kv[1])) if new else "."))
+            f"({cfg.alert_area('venda'):.0f} m² ou mais{cap})" + (": " + " · ".join(f"{k} {v}" for k, v in sorted(by_nb.items(), key=lambda kv: -kv[1])) if new else "."))
     ppms = sorted(x["price"] / x["area"] for x in new if x["price"] and x["area"])
     if ppms:
         head += f"\nR$/m² mediano dos novos: {brl(ppms[len(ppms) // 2])}."
     listed = [x for x in new if x.get("listed", True)]
+    kinds_txt = ("andar alto, vista livre, parque, piscina ou churrasqueira do apto" if cfg.highlight_kinds is None else
+                 ", ".join(details.KINDS[k] for k in cfg.highlight_kinds))
     if cfg.new_require_highlight:
-        head += f"\nCom destaque (andar alto, vista livre, parque, piscina ou churrasqueira do apto): {len(listed)}."
+        head += f"\nCom destaque ({kinds_txt}): {len(listed)}."
     if drops:
         head += f"\nQuedas de {cfg.price_drop_pct:.0f}% ou mais: {len(drops)}."
     if auctions:
@@ -189,10 +191,11 @@ def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list
         hl = [x for x in listed if x["key"] not in in_opp]
         if hl:
             section(f"⭐ Novos com destaque ({len(hl)}):", hl[:8], max(0, len(hl) - 8))
-    elif new and not opp:
-        best = sorted([x for x in new if x["pct"] is not None], key=lambda x: x["pct"])[:3]
-        if best:
-            section("Nenhum bem abaixo da mediana hoje. Os de menor R$/m² vs. a mediana do seu recorte:", best)
+    else:   # todo novo avisa: primeiro os com mais destaques, depois os de menor R$/m² vs. a mediana
+        rest_new = sorted([x for x in new if x["key"] not in in_opp],
+                          key=lambda x: (-len(x.get("tags") or []), x["pct"] if x["pct"] is not None else 9))
+        if rest_new:
+            section(f"🏠 Novos ({len(rest_new)}):", rest_new[:8], max(0, len(rest_new) - 8))
     # Quedas de preço (as que já aparecem como oportunidade não se repetem)
     rest = [x for x in drops if x["key"] not in in_opp]
     if rest:
@@ -382,10 +385,10 @@ def run(dry_run: bool = False) -> int:
 
     # Avisos: só imóveis com a área mínima de alerta; negócios do resumo diário vão para o resumo.
     in_area = lambda l: (not cfg.area_polygon or (geo.inside(l.lat, l.lon, cfg.area_polygon) if l.lat and l.lon else cfg.area_keep_unknown))
-    auction_area = cfg.auction_min_area if cfg.auction_min_area is not None else cfg.alert_min_area
+    auction_area = cfg.auction_min_area if cfg.auction_min_area is not None else cfg.alert_area("venda")
     # Leilão: critérios mais amplos (área própria; área desconhecida passa; sem mínimo de quartos).
     big = lambda l: (((not auction_area or l.area is None or l.area >= auction_area) and in_area(l)) if l.business == "leilao" else
-                     ((not cfg.alert_min_area or (l.area is not None and l.area >= cfg.alert_min_area))
+                     ((not cfg.alert_area(l.business) or (l.area is not None and l.area >= cfg.alert_area(l.business)))
                       and (not cfg.alert_min_bedrooms or l.bedrooms is None or l.bedrooms >= cfg.alert_min_bedrooms)
                       and in_area(l)))
     # Destaques (⭐ andar alto / vista livre / perto de parque) de quem pode gerar aviso: dados da busca para todos;
@@ -397,9 +400,9 @@ def run(dry_run: bool = False) -> int:
         http_d = Http(1.0, 2.0)
         for i, l in enumerate(cand.values()):
             text = details.fetch_description(http_d, l) if cfg.highlight and i < 20 and not dry_run else None
-            tags = details.highlights(l, text, cfg.park_max_m)
+            tags = details.highlights(l, text, cfg.park_max_m, cfg.highlight_kinds)
             if tags:   # lazer do prédio só acompanha quem já tem destaque
-                stars[l.key] = tags + details.extras(l, text)
+                stars[l.key] = tags + details.extras(l, text, cfg.highlight_kinds)
     passes_new = lambda l: not cfg.new_require_highlight or l.key in stars or l.business == "leilao"   # leilão não exige destaque
     has_auction = any(l.business == "leilao" for l in new_items + [x[0] for x in drops])
     itbi_ix = leilao.ItbiIndex() if has_auction else None
@@ -439,7 +442,7 @@ def run(dry_run: bool = False) -> int:
     star_note = lambda l: ("⭐ " + cap1(" · ".join(stars[l.key]))) if l.key in stars else ""
 
     # Esquece anúncios sumidos há muito tempo (só de fontes que funcionaram neste ciclo).
-    cutoff = datetime.now(timezone.utc).timestamp() - REMOVE_AFTER_DAYS * 86400
+    cutoff = datetime.fromisoformat(ts).timestamp() - REMOVE_AFTER_DAYS * 86400
     for key in list(state["seen"]):
         src = key.split(":", 1)[0]
         if src in results and datetime.fromisoformat(state["seen"][key]["last_seen"]).timestamp() < cutoff:

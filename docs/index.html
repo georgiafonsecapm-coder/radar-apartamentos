@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar de Apartamentos</title>
-<meta name="description" content="Apartamentos acima de 100 m² na Vila Nova Conceição e no Itaim Bibi: o que mudou, preços pedidos, comparação entre bairros e qualidade da coleta.">
+<meta name="description" content="Apartamentos acima de 100 m² na Vila Olímpia, no Itaim Bibi e na Vila Nova Conceição: o que mudou, preços pedidos, comparação entre bairros e qualidade da coleta.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Cpath d='M8 25V14l8-6 8 6v11h-6v-6h-4v6z' fill='white'/%3E%3C/svg%3E">
 <style>
 /* ===================== Tokens ===================== */
@@ -842,7 +842,7 @@ const BUSINESS = { venda: "Comprar", aluguel: "Alugar", leilao: "Leilão" };
 const SHORT = { "Vila Nova Conceição": "V. N. Conceição" };
 /** Bairro para exibir: o rótulo do site quando o anúncio está no grupo "Outros na área". */
 /** Destaques informados pelo portal (comodidades da busca e andar). */
-const feats = r => [r.air_conditioning && "ar-condicionado", r.free_view && "vista livre", r.pool && (r.pool === "apto" ? "piscina privativa" : "piscina no prédio"), r.bbq && (r.bbq === "apto" ? "churrasqueira na varanda" : "churrasqueira no prédio"), r.floor >= 10 && `${r.floor}º andar`].filter(Boolean);
+const feats = r => [r.air_conditioning && "ar-condicionado", r.free_view && "vista livre", r.pool && (r.pool === "apto" ? "piscina privativa" : "piscina no prédio"), r.bbq && (r.bbq === "apto" ? "churrasqueira na varanda" : "churrasqueira no prédio"), r.furnished && "mobiliado", r.floor >= 10 && `${r.floor}º andar`].filter(Boolean);
 const nbName = r => r.neighborhood_label || SHORT[r.neighborhood] || r.neighborhood;
 const DEFAULT_F = { period: "30", business: "venda", bairro: "todos", quartos: 0, budget: true, area: false };
 let DATA = null, NBS = [], COLOR = {}, MED = {}, POLY = null;

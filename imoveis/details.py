@@ -38,6 +38,29 @@ LEISURE_TAG = {("piscina", "apto"): "piscina privativa", ("churrasqueira", "apto
                ("piscina", "predio"): "piscina no prédio", ("churrasqueira", "predio"): "churrasqueira no prédio"}
 
 
+# Destaques que podem ser escolhidos em avisos.destaques (config.yaml) e como aparecem no texto do resumo.
+KINDS = {"andar_alto": "andar alto", "vista_livre": "vista livre", "parque": "perto de parque",
+         "piscina_privativa": "piscina privativa", "piscina_predio": "piscina no prédio",
+         "churrasqueira_apto": "churrasqueira no apartamento", "mobiliado": "mobiliado"}
+DEFAULT_KINDS = ("andar_alto", "vista_livre", "parque", "piscina_privativa", "churrasqueira_apto")
+# Mobiliado: "semimobiliado", "não mobiliado" e áreas comuns mobiliadas não contam. Nenhum portal informa a qualidade da
+# mobília; o que dá para ver é se o anunciante a elogia na descrição (só o ZAP traz a descrição).
+FURNISHED = re.compile(r"\bmobiliad[oa]s?\b|\bcom\s+(toda\s+a\s+)?mob[ií]lia\b|\bporteira\s+fechada\b", re.I)
+FURNISHED_NEG = re.compile(r"(\b(sem|n[ãa]o)(\s+\w+){0,3}|\bsemi|\b(comuns|sociais|lobby|hall))[\s-]*$", re.I)
+FURNISHED_GOOD = re.compile(r"\b(finamente|ricamente|luxuosamente|elegantemente|lindamente)\s+(mobiliad|decorad)|"
+                            r"\b(mob[ií]lia|mobili[áa]rio|m[óo]veis|mobiliad[oa])\s+(\w+\s+){0,2}(alto\s+padr[ãa]o|luxo|design|grife|"
+                            r"assinad[oa]s?|primeira\s+linha|bom\s+gosto|nov[oa]s?|impec[áa]ve(l|is))|"
+                            r"\b(projeto|assinad[oa]|decorad[oa])\s+(\w+\s+){0,3}(arquitet[oa]s?|interiores)\b", re.I)
+
+
+def furnished(l: Listing, text: str | None) -> str | None:
+    """'mobiliado' (portal ou descrição), com o aviso de que o anúncio elogia a mobília ou o projeto, se for o caso."""
+    said = any(not FURNISHED_NEG.search(text[max(0, m.start() - 45):m.start()]) for m in FURNISHED.finditer(text or ""))
+    if not (l.furnished or said):
+        return None
+    return "mobiliado (anúncio cita mobília ou projeto de bom padrão)" if FURNISHED_GOOD.search(text or "") else "mobiliado"
+
+
 def mentions(text: str | None, pat: re.Pattern) -> bool:
     """Alguma menção que não seja negada logo antes ("sem piscina", "não possui churrasqueira")."""
     return any(not AC_NEG.search(text[max(0, m.start() - 25):m.start()]) for m in pat.finditer(text or ""))
@@ -99,26 +122,33 @@ def leisure(l: Listing, text: str | None) -> dict:
     return out
 
 
-def extras(l: Listing, text: str | None) -> list[str]:
+def extras(l: Listing, text: str | None, kinds: tuple | None = None) -> list[str]:
     """Marcas que não contam como destaque (lazer do prédio): só aparecem junto de um destaque."""
-    return [LEISURE_TAG[n, v] for n, v in leisure(l, text).items() if v == "predio"]
+    return [LEISURE_TAG[n, v] for n, v in leisure(l, text).items()
+            if v == "predio" and f"{n}_predio" not in (kinds or DEFAULT_KINDS)]
 
 
-def highlights(l: Listing, text: str | None, park_max_m: float = 0) -> list[str]:
-    """Destaques que contam para os avisos: andar alto, vista livre, piscina, churrasqueira e perto de parque
-    (ar-condicionado não conta)."""
+def highlights(l: Listing, text: str | None, park_max_m: float = 0, kinds: tuple | None = None) -> list[str]:
+    """Destaques que contam para os avisos: os escolhidos em avisos.destaques ou, sem escolha, andar alto, vista
+    livre, piscina e churrasqueira do apartamento e perto de parque (ar-condicionado não conta)."""
+    kinds = DEFAULT_KINDS if kinds is None else kinds
     tags = []
-    if l.floor and l.floor >= HIGH_FLOOR:
+    if "andar_alto" in kinds and l.floor and l.floor >= HIGH_FLOOR:
         tags.append(f"andar alto ({l.floor}º)")
-    if getattr(l, "free_view", False):
+    if "vista_livre" in kinds and getattr(l, "free_view", False):
         tags.append("vista livre")
     for name, pat in PATTERNS.items():
-        if text and pat.search(text) and not any(t.startswith(name) for t in tags):
+        if name.replace(" ", "_") in kinds and text and pat.search(text) and not any(t.startswith(name) for t in tags):
             tags.append(name)
     for name, level in leisure(l, text).items():
-        if level == "apto":
+        # Quem escolhe piscina no prédio também quer ver a privativa
+        wanted = (("piscina_privativa", "piscina_predio") if level == "apto" else ("piscina_predio",)) if name == "piscina" \
+            else (("churrasqueira_apto",) if level == "apto" else ())
+        if any(k in kinds for k in wanted):
             tags.append(LEISURE_TAG[name, level])
-    park = geo.nearest_park(l.lat, l.lon, park_max_m)
+    if "mobiliado" in kinds and (f := furnished(l, text)):
+        tags.append(f)
+    park = geo.nearest_park(l.lat, l.lon, park_max_m) if "parque" in kinds else None
     if park:
         tags.append(f"perto do {park[0]} ({round(park[1] / 50) * 50:.0f} m)" if park[1] else f"no {park[0]}")
     return tags

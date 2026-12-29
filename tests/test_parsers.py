@@ -1127,3 +1127,62 @@ def test_mega_falls_back_to_national_list():
     out = mega.fetch(H(), c, set(), set(), today="2026-11-22")
     assert [(l.id, l.neighborhood, l.price, l.appraisal, l.occupied) for l in out] == \
         [("J111111", "Itaim Bibi", 1_200_000, 2_400_000, False)]
+
+
+def test_alert_area_and_highlights_from_config(tmp_path):
+    """Área mínima por negócio (ou um número só) e destaques escolhidos no config.yaml."""
+    import pytest
+    p = tmp_path / "c.yaml"
+    p.write_text("bairros: [X]\navisos:\n  area_minima_m2: {venda: 150, aluguel: 100}\n  destaques: [mobiliado]\n", encoding="utf-8")
+    c = Config.load(p)
+    assert (c.alert_area("venda"), c.alert_area("aluguel")) == (150, 100) and c.highlight and c.highlight_kinds == ("mobiliado",)
+    p.write_text("bairros: [X]\navisos: {area_minima_m2: 120}\n", encoding="utf-8")
+    c = Config.load(p)
+    assert c.alert_area("venda") == c.alert_area("aluguel") == 120 and c.highlight_kinds is None
+    p.write_text("bairros: [X]\navisos: {destaques: [piscna]}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="piscna"):
+        Config.load(p)
+
+
+def test_chosen_highlights_and_furnished():
+    from imoveis import details
+    from imoveis.sources import grupozap
+    K = ("piscina_predio", "churrasqueira_apto", "mobiliado")
+    L = lambda **k: Listing("zap", "1", "u", "aluguel", neighborhood="Vila Olímpia", area=150, **k)
+    hl = lambda l, t=None: details.highlights(l, t, 500, K)
+    assert hl(L(pool="predio", bbq="predio", floor=20, free_view=True)) == ["piscina no prédio"]
+    assert details.extras(L(pool="predio", bbq="predio"), None, K) == ["churrasqueira no prédio"]
+    assert hl(L(pool="apto", bbq="apto", furnished=True)) == ["piscina privativa", "churrasqueira na varanda", "mobiliado"]
+    assert hl(L(), "Apartamento todo mobiliado, pronto para morar") == ["mobiliado"]
+    assert hl(L(), "Venda porteira fechada") == ["mobiliado"]
+    for t in ("Semimobiliado", "Semi-mobiliado com armários", "Não mobiliado", "Não será entregue mobiliado",
+              "Entregue sem mobília", "Áreas comuns mobiliadas", "Armários planejados"):
+        assert hl(L(), t) == [], t
+    assert "bom padrão" in hl(L(), "Mobiliado com projeto de arquiteta renomada")[0]
+    assert "bom padrão" in hl(L(), "Finamente mobiliado")[0]
+    assert hl(L(), "Sem mobília; projeto de arquiteta renomada") == []
+    item = {"listing": {"id": "1", "unitTypes": ["APARTMENT"], "usableAreas": [150], "amenities": ["FURNISHED"],
+                        "pricingInfos": [{"businessType": "RENTAL", "price": "10000"}], "address": {"neighborhood": "Vila Olímpia"}}}
+    assert grupozap.parse_listing(item, "zap", "aluguel").furnished is True
+    from imoveis.sources import quintoandar
+    h = {"id": 7, "area": 150, "type": "Apartamento", "rentPrice": 9000, "forRent": True, "isFurnished": True}
+    assert quintoandar.parse_house({**h, "amenities": ["SOFA"]}, "aluguel").furnished is None   # a marca do portal não basta
+    assert quintoandar.parse_house({**h, "amenities": ["SOFA", "CAMA_DE_CASAL"]}, "aluguel").furnished is True
+
+
+def test_digest_lists_new_and_respects_area_per_business():
+    cfg = Config(neighborhoods=["X"], digest=("venda",), max_sale=3_000_000, bargain_pct=25,
+                 alert_min_area=100, alert_min_area_by={"venda": 150, "aluguel": 100})
+    it = lambda i, area, tags=(): {"kind": "novo", "key": f"k{i}", "business": "venda", "nb": "X", "area": area, "price": 2e6, "old": None,
+                                   "url": f"u{i}", "addr": "", "bedrooms": 2, "source": "zap", "pct": -0.05, "scope": "s", "median": 1, "tags": list(tags)}
+    _, out = app.digest_messages("2026-12-29", [it(1, 140), it(2, 150), it(3, 200, ["mobiliado"])], cfg)
+    text = "\n".join(t for t, _ in out)
+    assert "2 anúncios novos de compra (150 m² ou mais" in text and "u1" not in text
+    assert text.index("u3") < text.index("u2")      # com destaque primeiro
+
+
+def test_user_config_is_valid():
+    c = Config.load()
+    assert "vila olimpia" in c.neighborhoods_norm
+    from imoveis.sources import quintoandar as qa
+    assert all(n in qa.VIEWPORTS for n in c.neighborhoods_norm) or c.area_polygon   # senão o QuintoAndar não cobre o bairro

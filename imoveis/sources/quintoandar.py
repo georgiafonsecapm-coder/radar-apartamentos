@@ -18,6 +18,8 @@ PAGE_SIZE = 36
 # também imóveis vizinhos ("Outra localização"); o filtro fino é pelo nome do bairro.
 VIEWPORTS = {
     "itaim bibi": {"north": -23.574, "south": -23.593, "east": -46.667, "west": -46.692},
+    # Sondagem de 29/12/2026: anúncios rotulados Vila Olímpia entre −23,5879 e −23,6059, −46,6731 e −46,6906.
+    "vila olimpia": {"north": -23.587, "south": -23.607, "east": -46.672, "west": -46.692},
     "vila nova conceicao": {"north": -23.583, "south": -23.598, "east": -46.660, "west": -46.678},
     # Bairro grande (~2.200 anúncios de venda ≥ 100 m²): 3 faixas para cada busca ficar abaixo do limite da API.
     "jardim paulista": [
@@ -83,6 +85,7 @@ def parse_house(h: dict, business: str) -> Listing | None:
         lon=to_float((h.get("location") or {}).get("lon")),
         air_conditioning=True if "AR_CONDICIONADO" in (h.get("amenities") or []) else None,
         free_view=True if "VISTA_LIVRE" in (h.get("amenities") or []) else None,
+        furnished=True if len(FURNITURE & set(h.get("amenities") or [])) >= 2 else None,
         **_leisure(set(h.get("amenities") or []), set(h.get("installations") or [])),
     )
 
@@ -100,6 +103,11 @@ def _leisure(unit: set, condo: set) -> dict:
     elif "CHURRASQUEIRA" in condo:
         out["bbq"] = "predio"
     return out
+
+
+# Mobiliado: a marca isFurnished do portal não serve (sondagem de 29/12/2026: ~2/3 dos marcados à venda na Vila Olímpia não
+# listam sofá, cama nem mesa). Vale o que está listado: pelo menos dois destes móveis.
+FURNITURE = {"SOFA", "CAMA_DE_CASAL", "MESAS_E_CADEIRAS_DE_JANTAR"}
 
 
 def viewports(neighborhood: str) -> list[dict]:

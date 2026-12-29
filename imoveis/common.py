@@ -77,6 +77,7 @@ class Listing:
     air_conditioning: bool | None = None   # comodidade informada pelo portal (True) ou desconhecido (None)
     free_view: bool | None = None          # "vista livre" informada pelo portal (QuintoAndar)
     pool: str | None = None                # piscina informada pelo portal: "apto" (privativa) ou "predio" (condomínio)
+    furnished: bool | None = None          # mobiliado, informado pelo portal (True) ou desconhecido (None)
     bbq: str | None = None                 # churrasqueira: "apto" (na varanda/da unidade) ou "predio" (condomínio)
     # Leilão / venda de banco (price = lance do próximo leilão ou preço de venda)
     appraisal: float | None = None         # valor de avaliação do edital
@@ -114,6 +115,7 @@ class Config:
     bargain_budget_only: bool = True       # só dentro do orçamento
     bargain_alert: bool = True             # False: a mediana só aparece como informação, sem gerar aviso
     alert_min_area: float = 0              # área mínima para qualquer aviso (o painel segue com area_minima_m2)
+    alert_min_area_by: dict = field(default_factory=dict)   # por negócio, ex.: {"venda": 150, "aluguel": 100}
     alert_min_bedrooms: int = 0            # quartos mínimos para avisar (sem a informação: avisa)
     immediate: tuple = ("venda", "aluguel", "leilao")   # negócios avisados a cada coleta
     digest: tuple = ()                     # negócios que vão para o resumo diário
@@ -123,10 +125,15 @@ class Config:
     area_keep_unknown: bool = True         # anúncio sem coordenadas passa no filtro de área
     area_extra_neighborhoods: list = field(default_factory=list)   # coletados só pelo que cai dentro da área
     highlight: bool = False                # busca a descrição dos avisos imediatos e destaca andar alto / vista livre
+    highlight_kinds: tuple | None = None   # destaques escolhidos (details.KINDS); None = conjunto padrão
     new_require_highlight: bool = False    # anúncio novo só avisa com pelo menos um destaque
     auction_min_area: float | None = None  # área mínima dos avisos de leilão (None = a dos avisos)
     auction_costs: dict = field(default_factory=lambda: {"comissao_pct": 5, "itbi_pct": 3, "registro_pct": 1})
     park_max_m: float = 0                  # destaque "perto do parque": distância máxima até a borda (0 = desligado)
+
+    def alert_area(self, business: str) -> float:
+        """Área mínima dos avisos de um negócio (a específica ou a geral)."""
+        return self.alert_min_area_by.get(business, self.alert_min_area)
 
     @property
     def neighborhoods_norm(self) -> set[str]:
@@ -154,6 +161,15 @@ class Config:
     @classmethod
     def load(cls, path: Path | None = None) -> "Config":
         raw = yaml.safe_load((path or ROOT / "config.yaml").read_text(encoding="utf-8"))
+        # Área mínima dos avisos: um número para tudo ou um valor por negócio ({venda: 150, aluguel: 100})
+        alert_area = (raw.get("avisos") or {}).get("area_minima_m2") or 0
+        area_by = {norm(k): float(v) for k, v in alert_area.items()} if isinstance(alert_area, dict) else {}
+        kinds = (raw.get("avisos") or {}).get("destaques")
+        if kinds is not None:
+            from .details import KINDS
+            unknown = [k for k in kinds if k not in KINDS]
+            if unknown:
+                raise ValueError(f"config.yaml: destaque desconhecido {unknown}; opções: {', '.join(KINDS)}")
         return cls(
             neighborhoods=raw["bairros"],
             city=raw.get("cidade", "São Paulo"),
@@ -169,13 +185,15 @@ class Config:
             bargain_min_n=int((raw.get("alerta_abaixo_mediana") or {}).get("amostra_minima", 15)),
             bargain_budget_only=bool((raw.get("alerta_abaixo_mediana") or {}).get("so_no_orcamento", True)),
             bargain_alert=bool((raw.get("alerta_abaixo_mediana") or {}).get("avisar", True)),
-            alert_min_area=float((raw.get("avisos") or {}).get("area_minima_m2") or 0),
+            alert_min_area=min(area_by.values(), default=0) if area_by else float(0 if isinstance(alert_area, dict) else alert_area),
+            alert_min_area_by=area_by,
             alert_min_bedrooms=int((raw.get("avisos") or {}).get("quartos_minimos") or 0),
             immediate=tuple(norm(b) for b in (raw.get("avisos") or {}).get("imediato", ["venda", "aluguel", "leilao"])),
             digest=tuple(norm(b) for b in (raw.get("avisos") or {}).get("resumo_diario", [])),
             digest_hour=int((raw.get("avisos") or {}).get("resumo_diario_hora", 23)),
             dashboard_url=str(raw.get("painel_url") or ""),
-            highlight=bool((raw.get("avisos") or {}).get("destacar_andar_alto_vista", False)),
+            highlight=bool(kinds or (raw.get("avisos") or {}).get("destacar_andar_alto_vista", False)),
+            highlight_kinds=tuple(kinds) if kinds is not None else None,
             new_require_highlight=bool((raw.get("avisos") or {}).get("novos_so_com_destaque", False)),
             auction_min_area=(raw.get("leiloes") or {}).get("area_minima_m2"),
             auction_costs={"comissao_pct": 5, "itbi_pct": 3, "registro_pct": 1, **((raw.get("leiloes") or {}).get("custos") or {})},
