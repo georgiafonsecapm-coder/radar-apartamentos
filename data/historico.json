@@ -1,0 +1,1068 @@
+[
+ {
+  "date": "2026-11-16",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 946,
+    "ppm2": 29952.83,
+    "price": 5300000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1103,
+    "ppm2": 19375.0,
+    "price": 3000000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 379,
+    "ppm2": 159.71,
+    "price": 22000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 355,
+    "ppm2": 114.69,
+    "price": 15500
+   }
+  }
+ },
+ {
+  "date": "2026-11-17",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 394,
+    "ppm2": 160.22,
+    "price": 21900
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 387,
+    "ppm2": 116.17,
+    "price": 15740
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 992,
+    "ppm2": 30000.0,
+    "price": 5412500
+   },
+   "venda|Itaim Bibi": {
+    "n": 1118,
+    "ppm2": 19710.67,
+    "price": 3112500
+   }
+  }
+ },
+ {
+  "date": "2026-11-18",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 429,
+    "ppm2": 161.45,
+    "price": 22000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 421,
+    "ppm2": 116.17,
+    "price": 15700
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1091,
+    "ppm2": 30232.56,
+    "price": 5400000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1278,
+    "ppm2": 19647.41,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-19",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 435,
+    "ppm2": 117.46,
+    "price": 15800
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 468,
+    "ppm2": 162.62,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1138,
+    "ppm2": 30381.76,
+    "price": 5450000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1309,
+    "ppm2": 19662.92,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-20",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 471,
+    "ppm2": 122.5,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 501,
+    "ppm2": 164.16,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1193,
+    "ppm2": 30463.58,
+    "price": 5450000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1351,
+    "ppm2": 19662.92,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-21",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 476,
+    "ppm2": 121.62,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 501,
+    "ppm2": 164.5,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1201,
+    "ppm2": 30434.78,
+    "price": 5441200
+   },
+   "venda|Itaim Bibi": {
+    "n": 1368,
+    "ppm2": 19629.03,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-22",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 480,
+    "ppm2": 120.15,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 503,
+    "ppm2": 164.58,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1215,
+    "ppm2": 30366.49,
+    "price": 5400000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1390,
+    "ppm2": 19581.88,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-23",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 488,
+    "ppm2": 123.38,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 523,
+    "ppm2": 164.0,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1355,
+    "ppm2": 30379.75,
+    "price": 5425000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1459,
+    "ppm2": 19583.33,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-24",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 439,
+    "ppm2": 122.64,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 527,
+    "ppm2": 164.0,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1230,
+    "ppm2": 30108.23,
+    "price": 5425000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1345,
+    "ppm2": 19444.44,
+    "price": 3100000
+   }
+  }
+ },
+ {
+  "date": "2026-11-25",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 439,
+    "ppm2": 121.05,
+    "price": 15900
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 540,
+    "ppm2": 163.35,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1196,
+    "ppm2": 30127.15,
+    "price": 5400000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1346,
+    "ppm2": 19391.93,
+    "price": 3000100
+   }
+  }
+ },
+ {
+  "date": "2026-11-26",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 453,
+    "ppm2": 119.93,
+    "price": 15720
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 553,
+    "ppm2": 160.45,
+    "price": 22765
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1139,
+    "ppm2": 30000.0,
+    "price": 5299690
+   },
+   "venda|Itaim Bibi": {
+    "n": 1291,
+    "ppm2": 19304.35,
+    "price": 3000000
+   }
+  }
+ },
+ {
+  "date": "2026-11-27",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 466,
+    "ppm2": 120.58,
+    "price": 15600
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 566,
+    "ppm2": 159.02,
+    "price": 22700
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1098,
+    "ppm2": 29896.57,
+    "price": 5199750
+   },
+   "venda|Itaim Bibi": {
+    "n": 1311,
+    "ppm2": 19277.11,
+    "price": 3000000
+   }
+  }
+ },
+ {
+  "date": "2026-11-28",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 485,
+    "ppm2": 122.19,
+    "price": 15700
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 563,
+    "ppm2": 159.22,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1160,
+    "ppm2": 30000.0,
+    "price": 5254770
+   },
+   "venda|Itaim Bibi": {
+    "n": 1465,
+    "ppm2": 19047.62,
+    "price": 3000000
+   }
+  }
+ },
+ {
+  "date": "2026-11-29",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 473,
+    "ppm2": 122.5,
+    "price": 15620
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 559,
+    "ppm2": 159.71,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1048,
+    "ppm2": 30000.0,
+    "price": 5295449
+   },
+   "venda|Itaim Bibi": {
+    "n": 1274,
+    "ppm2": 19411.64,
+    "price": 3000000
+   }
+  }
+ },
+ {
+  "date": "2026-11-30",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 484,
+    "ppm2": 122.92,
+    "price": 15770
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 560,
+    "ppm2": 159.47,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1118,
+    "ppm2": 30084.78,
+    "price": 5350000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1380,
+    "ppm2": 19375.0,
+    "price": 3000000
+   }
+  }
+ },
+ {
+  "date": "2026-12-01",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 500,
+    "ppm2": 123.27,
+    "price": 15800
+   },
+   "venda|Itaim Bibi": {
+    "n": 1400,
+    "ppm2": 19485.28,
+    "price": 3000000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 567,
+    "ppm2": 161.91,
+    "price": 22705
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1196,
+    "ppm2": 30502.27,
+    "price": 5468400
+   }
+  }
+ },
+ {
+  "date": "2026-12-03",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 499,
+    "ppm2": 123.33,
+    "price": 15740
+   },
+   "venda|Itaim Bibi": {
+    "n": 1438,
+    "ppm2": 19483.12,
+    "price": 3000100
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 562,
+    "ppm2": 161.71,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1234,
+    "ppm2": 30486.97,
+    "price": 5433100
+   }
+  }
+ },
+ {
+  "date": "2026-12-04",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 488,
+    "ppm2": 123.57,
+    "price": 15900
+   },
+   "venda|Itaim Bibi": {
+    "n": 1425,
+    "ppm2": 19444.44,
+    "price": 3000000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 541,
+    "ppm2": 161.54,
+    "price": 22000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1204,
+    "ppm2": 30655.06,
+    "price": 5470050
+   }
+  }
+ },
+ {
+  "date": "2026-12-05",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 488,
+    "ppm2": 123.57,
+    "price": 16000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1313,
+    "ppm2": 19759.98,
+    "price": 3200000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 541,
+    "ppm2": 162.15,
+    "price": 22712
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1173,
+    "ppm2": 30654.76,
+    "price": 5470000
+   }
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Itaim Bibi": {
+    "n": 478,
+    "ppm2": 122.69,
+    "price": 16000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1311,
+    "ppm2": 19565.22,
+    "price": 3100000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 542,
+    "ppm2": 163.64,
+    "price": 23000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1114,
+    "ppm2": 30731.56,
+    "price": 5500000
+   }
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 538,
+    "ppm2": 163.64,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 471,
+    "ppm2": 123.2,
+    "price": 16000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1099,
+    "ppm2": 30623.04,
+    "price": 5469100
+   },
+   "venda|Itaim Bibi": {
+    "n": 1273,
+    "ppm2": 19662.92,
+    "price": 3150000
+   }
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 555,
+    "ppm2": 163.61,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 492,
+    "ppm2": 124.53,
+    "price": 16100
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1116,
+    "ppm2": 30731.56,
+    "price": 5500000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1303,
+    "ppm2": 19694.61,
+    "price": 3200000
+   }
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1051,
+    "ppm2": 30555.56,
+    "price": 5440000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 554,
+    "ppm2": 162.62,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 482,
+    "ppm2": 123.83,
+    "price": 16000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1257,
+    "ppm2": 19705.88,
+    "price": 3200000
+   }
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1068,
+    "ppm2": 30488.67,
+    "price": 5400000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 556,
+    "ppm2": 161.5,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 491,
+    "ppm2": 124.35,
+    "price": 16000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1275,
+    "ppm2": 19705.88,
+    "price": 3200000
+   }
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1059,
+    "ppm2": 30463.58,
+    "price": 5400000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 558,
+    "ppm2": 162.93,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 492,
+    "ppm2": 123.88,
+    "price": 16000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1284,
+    "ppm2": 19700.38,
+    "price": 3140000
+   }
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1076,
+    "ppm2": 30473.37,
+    "price": 5400000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 562,
+    "ppm2": 162.46,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 498,
+    "ppm2": 124.53,
+    "price": 16200
+   },
+   "venda|Itaim Bibi": {
+    "n": 1254,
+    "ppm2": 19870.11,
+    "price": 3200000
+   }
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1091,
+    "ppm2": 30654.76,
+    "price": 5400000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 561,
+    "ppm2": 161.91,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 502,
+    "ppm2": 124.53,
+    "price": 16400
+   },
+   "venda|Itaim Bibi": {
+    "n": 1306,
+    "ppm2": 19705.23,
+    "price": 3164885
+   }
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "rent_basis": "total",
+  "groups": {
+   "venda|Vila Nova Conceição": {
+    "n": 1049,
+    "ppm2": 30623.04,
+    "price": 5400000
+   },
+   "aluguel|Vila Nova Conceição": {
+    "n": 557,
+    "ppm2": 162.15,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 490,
+    "ppm2": 125.18,
+    "price": 16540
+   },
+   "venda|Itaim Bibi": {
+    "n": 1287,
+    "ppm2": 19700.75,
+    "price": 3130000
+   }
+  }
+ },
+ {
+  "date": "2026-12-16",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 583,
+    "ppm2": 159.24,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 518,
+    "ppm2": 124.7,
+    "price": 16700
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1116,
+    "ppm2": 30862.69,
+    "price": 5490000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1370,
+    "ppm2": 19700.38,
+    "price": 3185000
+   }
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 590,
+    "ppm2": 160.08,
+    "price": 23000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 529,
+    "ppm2": 124.95,
+    "price": 16670
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1328,
+    "ppm2": 28831.55,
+    "price": 5382700
+   },
+   "venda|Itaim Bibi": {
+    "n": 1594,
+    "ppm2": 19159.17,
+    "price": 3233500
+   }
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 597,
+    "ppm2": 159.79,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 535,
+    "ppm2": 125.0,
+    "price": 16900
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1383,
+    "ppm2": 28306.01,
+    "price": 5417000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1669,
+    "ppm2": 19333.33,
+    "price": 3300000
+   }
+  }
+ },
+ {
+  "date": "2026-12-19",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 599,
+    "ppm2": 161.76,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 537,
+    "ppm2": 124.7,
+    "price": 16900
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1424,
+    "ppm2": 28290.5,
+    "price": 5417000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1755,
+    "ppm2": 19189.87,
+    "price": 3290000
+   }
+  }
+ },
+ {
+  "date": "2026-12-20",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 596,
+    "ppm2": 162.46,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 540,
+    "ppm2": 124.83,
+    "price": 16900
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1407,
+    "ppm2": 28300.55,
+    "price": 5429000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1722,
+    "ppm2": 19166.25,
+    "price": 3289695
+   }
+  }
+ },
+ {
+  "date": "2026-12-21",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 597,
+    "ppm2": 162.77,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 535,
+    "ppm2": 124.7,
+    "price": 16950
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1412,
+    "ppm2": 28290.5,
+    "price": 5407500
+   },
+   "venda|Itaim Bibi": {
+    "n": 1724,
+    "ppm2": 19181.14,
+    "price": 3290000
+   }
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 602,
+    "ppm2": 163.35,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 537,
+    "ppm2": 123.85,
+    "price": 16950
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1396,
+    "ppm2": 28273.24,
+    "price": 5468400
+   },
+   "venda|Itaim Bibi": {
+    "n": 1720,
+    "ppm2": 19230.77,
+    "price": 3300000
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 595,
+    "ppm2": 163.09,
+    "price": 23715
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 537,
+    "ppm2": 124.35,
+    "price": 17000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1359,
+    "ppm2": 28058.06,
+    "price": 5450000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1745,
+    "ppm2": 19117.65,
+    "price": 3290000
+   }
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 585,
+    "ppm2": 163.83,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 528,
+    "ppm2": 123.83,
+    "price": 16950
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1216,
+    "ppm2": 27634.17,
+    "price": 5407500
+   },
+   "venda|Itaim Bibi": {
+    "n": 1513,
+    "ppm2": 18962.18,
+    "price": 3280000
+   }
+  }
+ },
+ {
+  "date": "2026-12-25",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 579,
+    "ppm2": 163.98,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 533,
+    "ppm2": 123.38,
+    "price": 16400
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1170,
+    "ppm2": 27576.9,
+    "price": 5416000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1396,
+    "ppm2": 19106.07,
+    "price": 3350000
+   }
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 586,
+    "ppm2": 163.91,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 537,
+    "ppm2": 123.38,
+    "price": 16400
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1210,
+    "ppm2": 27576.9,
+    "price": 5400000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1477,
+    "ppm2": 19034.04,
+    "price": 3299270
+   }
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 583,
+    "ppm2": 163.83,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 536,
+    "ppm2": 123.59,
+    "price": 16000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1180,
+    "ppm2": 27330.69,
+    "price": 5387700
+   },
+   "venda|Itaim Bibi": {
+    "n": 1424,
+    "ppm2": 19000.0,
+    "price": 3289090
+   }
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 583,
+    "ppm2": 163.98,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 538,
+    "ppm2": 123.38,
+    "price": 16000
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1176,
+    "ppm2": 27451.16,
+    "price": 5400000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1436,
+    "ppm2": 18962.08,
+    "price": 3262500
+   }
+  }
+ }
+]
