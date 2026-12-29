@@ -78,6 +78,9 @@ class Listing:
     free_view: bool | None = None          # "vista livre" informada pelo portal (QuintoAndar)
     pool: str | None = None                # piscina informada pelo portal: "apto" (privativa) ou "predio" (condomínio)
     furnished: bool | None = None          # mobiliado, informado pelo portal (True) ou desconhecido (None)
+    photos: list = field(default_factory=list)   # endereços das fotos (só para a análise; não são gravados)
+    photo_furnished: str | None = None     # o que as fotos mostram: "mobiliado", "vazio" ou None (sem análise ou em dúvida)
+    photo_good: bool | None = None         # mobília das fotos aparenta ser boa (palpite do modelo)
     bbq: str | None = None                 # churrasqueira: "apto" (na varanda/da unidade) ou "predio" (condomínio)
     # Leilão / venda de banco (price = lance do próximo leilão ou preço de venda)
     appraisal: float | None = None         # valor de avaliação do edital
@@ -95,7 +98,9 @@ class Listing:
         return self.total_monthly or self.price
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        d.pop("photos")
+        return d
 
 
 @dataclass
@@ -138,6 +143,10 @@ class Config:
     @property
     def neighborhoods_norm(self) -> set[str]:
         return {norm(n) for n in self.neighborhoods}
+
+    def canonical_nb(self, name: str | None) -> str:
+        """Grafia do config.yaml para um bairro monitorado ("Vila Olimpia" -> "Vila Olímpia"); os demais ficam como vieram."""
+        return next((n for n in self.neighborhoods if norm(n) == norm(name)), (name or "").strip())
 
     @property
     def query_neighborhoods(self) -> list[str]:

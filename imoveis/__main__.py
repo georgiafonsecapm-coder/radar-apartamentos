@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -17,7 +18,7 @@ from zoneinfo import ZoneInfo
 from .common import ROOT, Config, Listing, norm
 from .http import Http
 from .notify import Notifier, brl, describe
-from . import bargain, dashboard, dedupe, details, geo, leilao, macro
+from . import bargain, dashboard, dedupe, details, geo, leilao, macro, mobilia
 from .sources import caixa, grupozap, mega, quintoandar, zuk
 
 AUCTION_SOURCES = ("zuk", "mega", "caixa")   # leilões: poucos lotes; sem carga inicial calada por bairro
@@ -30,6 +31,9 @@ FAIL_ALERT_AFTER = 3   # ciclos seguidos com erro antes de avisar
 FAIL_ALERT_BY_SOURCE = {"caixa": 12}
 fail_limit = lambda name: FAIL_ALERT_BY_SOURCE.get(name, FAIL_ALERT_AFTER)
 REMOVE_AFTER_DAYS = 30
+# Fotos: os novos têm até PHOTOS_NEW_S; os que já estavam no ar usam o que sobrar até PHOTOS_UNTIL_S do início da coleta
+# (o job do GitHub é cortado aos 30 min e a coleta sozinha leva ~14).
+PHOTOS_NEW_S, PHOTOS_BACKLOG_S, PHOTOS_UNTIL_S = 300, 420, 22 * 60
 
 
 def now() -> str:
@@ -67,6 +71,8 @@ def collect(cfg: Config, state: dict) -> tuple[dict[str, list[Listing]], dict[st
         try:
             found = job()
             results[name] = [l for l in found if cfg.matches(l)]
+            for l in results[name]:
+                l.neighborhood = cfg.canonical_nb(l.neighborhood)
             if name in ("zuk", "mega"):  # não reabrir leilões fora dos critérios a cada ciclo
                 rejected.update(l.id for l in found if not cfg.matches(l))
             print(f"{name}: {len(found)} coletados, {len(results[name])} dentro dos critérios")
@@ -264,6 +270,7 @@ def market_rows(results: dict, catalog: dict, state: dict, ts: str, days: int = 
 
 
 def run(dry_run: bool = False) -> int:
+    t0 = time.time()
     cfg = Config.load()
     state = load_state()
     results, errors = collect(cfg, state)
@@ -395,6 +402,16 @@ def run(dry_run: bool = False) -> int:
     # descrição (página do anúncio) só dos primeiros 20.
     alertable = lambda l: (l.business in cfg.immediate or l.business in cfg.digest) and big(l)
     stars: dict[str, list[str]] = {}
+    # Mobília pelas fotos: primeiro quem pode gerar aviso agora, depois os que já estavam no ar, começando pelos que cabem
+    # nos critérios e pelos mais recentes. Tudo antes dos envios: se o tempo do job estourar, nada foi avisado nem gravado.
+    current = [l for ls in results.values() for l in ls]
+    analyzer = mobilia.Analyzer(Http(0, 0))
+    if not dry_run and cfg.highlight_kinds and "mobiliado" in cfg.highlight_kinds:
+        left = lambda cap: max(0, min(cap, PHOTOS_UNTIL_S - (time.time() - t0)))
+        analyzer.run([l for l in new_items + [x[0] for x in drops + bargains] if alertable(l)], left(PHOTOS_NEW_S))
+        backlog = sorted((l for l in current if cfg.in_budget(l)), key=lambda l: state["seen"][l.key]["first_seen"], reverse=True)
+        analyzer.run(sorted(backlog, key=lambda l: not alertable(l)), left(PHOTOS_BACKLOG_S))
+    analyzer.apply(current)
     if cfg.highlight or cfg.park_max_m:
         cand = {l.key: l for l in [l for l in new_items if alertable(l)] + [x[0] for x in drops + bargains if alertable(x[0])]}
         http_d = Http(1.0, 2.0)
@@ -521,6 +538,7 @@ def run(dry_run: bool = False) -> int:
     except Exception as e:   # o painel segue sem o simulador atualizado
         print(f"[aviso] Focus: {e}", file=sys.stderr)
         macro_data = None
+    analyzer.save(state["seen"])
     dashboard.build(cfg, state, results, errors, macro_data)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))
     print(f"abaixo_mediana={len(bargains)} novos={len(new_items)} duplicados={dup_skipped} quedas={len(drops)} carga_inicial={first_load} erros={list(errors)}")

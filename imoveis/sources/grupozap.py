@@ -5,6 +5,7 @@ import unicodedata
 
 from ..common import Config, Listing, dump_debug, slug, to_float
 from ..http import Http
+from ..mobilia import pick
 
 SITES = {
     "zap": {
@@ -114,8 +115,16 @@ def parse_listing(item: dict, source: str, business: str) -> Listing | None:
         air_conditioning=True if "AIR_CONDITIONING" in (lst.get("amenities") or []) else None,
         furnished=True if "FURNISHED" in (lst.get("amenities") or []) else None,
         **_leisure(set(lst.get("amenities") or [])),
+        photos=_photos(lst),
         **_coords(addr),
     )
+
+
+def _photos(lst: dict) -> list[str]:
+    """Endereços das fotos (modelo do portal com {description}, {action}, {width} e {height}), espalhadas pelo anúncio."""
+    urls = [m["url"].replace("{description}", "foto").replace("{action}", "fit-in").replace("{width}", "870").replace("{height}", "707")
+            for m in lst.get("medias") or [] if m.get("type") == "IMAGE" and m.get("url")]
+    return pick(urls)
 
 
 def _coords(addr: dict) -> dict:
