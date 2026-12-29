@@ -18,6 +18,8 @@ PAGE_SIZE = 36
 # também imóveis vizinhos ("Outra localização"); o filtro fino é pelo nome do bairro.
 VIEWPORTS = {
     "itaim bibi": {"north": -23.574, "south": -23.593, "east": -46.667, "west": -46.692},
+    # Sondagem de 29/12/2026: anúncios rotulados Vila Olímpia entre −23,5879 e −23,6059, −46,6731 e −46,6906.
+    "vila olimpia": {"north": -23.587, "south": -23.607, "east": -46.672, "west": -46.692},
     "vila nova conceicao": {"north": -23.583, "south": -23.598, "east": -46.660, "west": -46.678},
     # Bairro grande (~2.200 anúncios de venda ≥ 100 m²): 3 faixas para cada busca ficar abaixo do limite da API.
     "jardim paulista": [
