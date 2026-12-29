@@ -70752,8 +70752,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2928241247",
-  "lat": -23.589,
-  "lon": -46.668,
+  "lat": -23.588,
+  "lon": -46.67,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 2,
@@ -241540,7 +241540,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-varanda-gourmet-vila-olimpia-zona-sul-sao-paulo-sp-210m2-id-2925973618/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-varanda-vila-olimpia-zona-sul-sao-paulo-sp-210m2-id-2925973618/"
  },
  "zap:venda:2925975407": {
   "address": "Rua Doutor Renato Paes de Barros 287",
@@ -348856,8 +348856,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2929148724",
-  "lat": -23.589,
-  "lon": -46.671,
+  "lat": -23.594,
+  "lon": -46.672,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 3,
