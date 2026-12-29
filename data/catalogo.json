@@ -216324,7 +216324,7 @@
  },
  "zap:venda:2925413647": {
   "address": "Rua Alvorada",
-  "air_conditioning": true,
+  "air_conditioning": null,
   "appraisal": null,
   "area": 112.0,
   "auction_kind": null,
@@ -216346,13 +216346,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": "predio",
+  "pool": null,
   "price": 2100000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2925413647/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2925413647/"
  },
  "zap:venda:2925414619": {
   "address": "Rua Alvorada",
@@ -216378,13 +216378,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": "predio",
+  "pool": null,
   "price": 2100000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2925414619/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2925414619/"
  },
  "zap:venda:2925414620": {
   "address": "Rua Leopoldo Couto Magalhães Júnior",
@@ -216500,7 +216500,7 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 2100000.0,
   "rounds": null,
   "source": "zap",
@@ -233290,13 +233290,13 @@
   "parking": 3,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 20000000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-cobertura-3-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-359m2-id-2925770260/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-cobertura-3-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-359m2-id-2925770260/"
  },
  "zap:venda:2925770623": {
   "address": "Rua Doutor Eduardo de Souza Aranha",
@@ -238689,7 +238689,7 @@
   "appraisal": null,
   "area": 178.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 3,
   "business": "venda",
   "condo": 3300.0,
@@ -238707,13 +238707,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 5800000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-178m2-id-2925918113/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-178m2-id-2925918113/"
  },
  "zap:venda:2925918496": {
   "address": "Rua Leopoldo Couto Magalhães Júnior",
@@ -243754,7 +243754,7 @@
   "appraisal": null,
   "area": 176.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 2,
   "business": "venda",
   "condo": 3300.0,
@@ -243772,13 +243772,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 6700000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-vila-olimpia-zona-sul-sao-paulo-sp-176m2-id-2926051018/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-176m2-id-2926051018/"
  },
  "zap:venda:2926051020": {
   "address": "Rua Chilon",
@@ -243786,7 +243786,7 @@
   "appraisal": null,
   "area": 156.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 2,
   "business": "venda",
   "condo": 2340.0,
@@ -243804,13 +243804,13 @@
   "parking": 1,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 4839350.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-vila-olimpia-zona-sul-sao-paulo-sp-156m2-id-2926051020/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-156m2-id-2926051020/"
  },
  "zap:venda:2926051916": {
   "address": "Rua Iaiá",
@@ -243880,7 +243880,7 @@
   "appraisal": null,
   "area": 177.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 3,
   "business": "venda",
   "condo": 2900.0,
@@ -243898,13 +243898,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 8000000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926051919/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926051919/"
  },
  "zap:venda:2926051921": {
   "address": "Rua Chilon",
@@ -243912,7 +243912,7 @@
   "appraisal": null,
   "area": 177.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 3,
   "business": "venda",
   "condo": 2900.0,
@@ -243930,13 +243930,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 7500000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926051921/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926051921/"
  },
  "zap:venda:2926052696": {
   "address": "Rua Chilon",
@@ -243944,7 +243944,7 @@
   "appraisal": null,
   "area": 177.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 3,
   "business": "venda",
   "condo": 3600.0,
@@ -243962,13 +243962,13 @@
   "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 5800000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926052696/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-177m2-id-2926052696/"
  },
  "zap:venda:2926052699": {
   "address": "Rua Alvorada",
@@ -249311,7 +249311,7 @@
   "appraisal": null,
   "area": 122.0,
   "auction_kind": null,
-  "bbq": null,
+  "bbq": "predio",
   "bedrooms": 2,
   "business": "venda",
   "condo": 3328.0,
@@ -261869,7 +261869,7 @@
   "appraisal": null,
   "area": 126.0,
   "auction_kind": null,
-  "bbq": "predio",
+  "bbq": null,
   "bedrooms": 3,
   "business": "venda",
   "condo": 2300.0,
@@ -261887,13 +261887,13 @@
   "parking": 3,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": "predio",
+  "pool": null,
   "price": 3350000.0,
   "rounds": null,
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-126m2-id-2926916822/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-varanda-vila-olimpia-zona-sul-sao-paulo-sp-126m2-id-2926916822/"
  },
  "zap:venda:2926919831": {
   "address": "Rua Leopoldo Couto Magalhães Júnior 1400",
