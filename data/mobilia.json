@@ -2373,6 +2373,10 @@
 "zap:2855419369": {
 "r": "vazio"
 },
+"zap:2864589057": {
+"r": "mobiliado",
+"boa": true
+},
 "zap:2868409477": {
 "r": "mobiliado",
 "boa": false
@@ -2407,6 +2411,10 @@
 },
 "zap:2909746852": {
 "r": "vazio"
+},
+"zap:2909752818": {
+"r": "mobiliado",
+"boa": false
 },
 "zap:2909753127": {
 "r": "mobiliado",
@@ -4699,6 +4707,10 @@
 "r": "mobiliado",
 "boa": false
 },
+"zap:2926003426": {
+"r": "mobiliado",
+"boa": true
+},
 "zap:2926007723": {
 "r": "mobiliado",
 "boa": true
@@ -4736,6 +4748,9 @@
 },
 "zap:2926113619": {
 "r": "incerto"
+},
+"zap:2926121342": {
+"r": "vazio"
 },
 "zap:2926123818": {
 "r": "mobiliado",
@@ -4813,11 +4828,19 @@
 "zap:2926276281": {
 "r": "vazio"
 },
+"zap:2926276966": {
+"r": "mobiliado",
+"boa": true
+},
 "zap:2926280152": {
 "r": "vazio"
 },
 "zap:2926280433": {
 "r": "vazio"
+},
+"zap:2926280881": {
+"r": "mobiliado",
+"boa": true
 },
 "zap:2926285047": {
 "r": "incerto"
@@ -5008,6 +5031,10 @@
 "r": "mobiliado",
 "boa": true
 },
+"zap:2926535335": {
+"r": "mobiliado",
+"boa": false
+},
 "zap:2926540313": {
 "r": "mobiliado",
 "boa": false
@@ -5169,6 +5196,9 @@
 "r": "mobiliado",
 "boa": true
 },
+"zap:2926795568": {
+"r": "incerto"
+},
 "zap:2926797048": {
 "r": "mobiliado",
 "boa": false
@@ -5218,6 +5248,25 @@
 "boa": false
 },
 "zap:2926862718": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2926884595": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2926887051": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2926890239": {
+"r": "vazio"
+},
+"zap:2926892622": {
+"r": "mobiliado",
+"boa": true
+},
+"zap:2926892630": {
 "r": "mobiliado",
 "boa": false
 },
@@ -5376,6 +5425,14 @@
 "boa": false
 },
 "zap:2927163560": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2927178133": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2927178237": {
 "r": "mobiliado",
 "boa": false
 },
@@ -8379,6 +8436,10 @@
 "boa": false
 },
 "zap:2929371725": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929371817": {
 "r": "mobiliado",
 "boa": false
 },
