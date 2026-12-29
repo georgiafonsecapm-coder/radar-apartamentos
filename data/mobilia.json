@@ -3077,6 +3077,10 @@
 "zap:2922611147": {
 "r": "vazio"
 },
+"zap:2922637335": {
+"r": "mobiliado",
+"boa": false
+},
 "zap:2922637541": {
 "r": "mobiliado",
 "boa": false
@@ -3302,6 +3306,9 @@
 "zap:2923450060": {
 "r": "mobiliado",
 "boa": false
+},
+"zap:2923451450": {
+"r": "incerto"
 },
 "zap:2923453094": {
 "r": "incerto"
@@ -8606,6 +8613,23 @@
 "zap:2929438316": {
 "r": "mobiliado",
 "boa": false
+},
+"zap:2929441811": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929443259": {
+"r": "vazio"
+},
+"zap:2929444161": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929445424": {
+"r": "vazio"
+},
+"zap:2929445714": {
+"r": "vazio"
 },
 "zap:2929446158": {
 "r": "mobiliado",
