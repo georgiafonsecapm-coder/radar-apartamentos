@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "onnxruntime", "tokenizers", "pillow", "numpy"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "onnxruntime", "tokenizers<1", "pillow", "numpy"], check=True)
 import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageDraw
