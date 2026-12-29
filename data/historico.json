@@ -1075,39 +1075,29 @@
     "price": 24000
    },
    "aluguel|Itaim Bibi": {
-    "n": 539,
-    "ppm2": 123.38,
-    "price": 16000
+    "n": 542,
+    "ppm2": 123.74,
+    "price": 16250
    },
    "venda|Vila Nova Conceição": {
-    "n": 1169,
-    "ppm2": 27310.71,
-    "price": 5361000
-   },
-   "venda|Itaim Bibi": {
-    "n": 1409,
-    "ppm2": 19000.0,
-    "price": 3280000
-   },
-   "venda|Vila Olímpia": {
-    "n": 786,
-    "ppm2": 20985.78,
-    "price": 2900000
+    "n": 1195,
+    "ppm2": 27322.4,
+    "price": 5364000
    },
    "aluguel|Vila Olímpia": {
-    "n": 257,
-    "ppm2": 143.24,
-    "price": 16000
+    "n": 259,
+    "ppm2": 143.12,
+    "price": 15750
    },
-   "venda|Vila Olimpia": {
-    "n": 2,
-    "ppm2": 9719.49,
-    "price": 1075000
+   "venda|Vila Olímpia": {
+    "n": 815,
+    "ppm2": 21015.04,
+    "price": 2900000
    },
-   "aluguel|Vila Olimpia": {
-    "n": 1,
-    "ppm2": 62.22,
-    "price": null
+   "venda|Itaim Bibi": {
+    "n": 1463,
+    "ppm2": 18993.29,
+    "price": 3256000
    }
   }
  }
