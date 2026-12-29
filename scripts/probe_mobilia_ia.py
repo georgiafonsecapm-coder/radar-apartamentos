@@ -53,7 +53,6 @@ class Model:
         self.mb = len(v) / 1e6
         self.v, self.t = (ort.InferenceSession(x, providers=["CPUExecutionProvider"]) for x in (v, t))
         self.tok = Tokenizer.from_str(tok.decode())
-        self.tok.no_padding()
 
     @staticmethod
     def _emb(sess, feed, name):
@@ -81,28 +80,32 @@ class Model:
 
 
 def sample():
-    cfg, out = Config.load(), []
+    cfg, out, seen = Config.load(), [], set()
     slow = Http(0.3, 0.6)
     site = gz.SITES["zap"]
     hdr = {"x-domain": site["domain"], "Origin": site["site"], "Referer": site["site"] + "/", "Accept": "application/json"}
     for biz in ("aluguel", "venda"):
         for nb in ("Vila Olímpia", "Itaim Bibi"):
-            data = gz._get_page(slow, "zap", lambda r, s, o: gz._api_params(cfg, biz, nb, 0, r, s, o), hdr)
-            got = 0
-            for it in data["search"]["result"]["listings"]:
+            its, got = [], 0
+            for off in (0, 24, 48):
+                its += gz._get_page(slow, "zap", lambda r, s, o: gz._api_params(cfg, biz, nb, off, r, s, o), hdr)["search"]["result"]["listings"]
+            for it in its:
                 l = gz.parse_listing(it, "zap", biz)
                 ms = [m["url"].replace("{description}", "foto").replace("{action}", "fit-in").replace("{width}", "870").replace("{height}", "707")
                       for m in it.get("medias") or [] if m.get("type") == "IMAGE"]
-                if l and len(ms) >= 5 and got < PER_GROUP // 2:
+                if l and len(ms) >= 6 and got < 4 and (l.address, l.area) not in seen:
+                    seen.add((l.address, l.area))
                     got += 1
                     out.append((l, l.furnished, ms))
         body = qa._body(cfg, biz, 0, 30, "Vila Olímpia")
         body["fields"] = qa.FIELDS + ["imageList"]
         body["context"]["numPhotos"] = 20
         hits = slow.post(qa.API, json=body, headers={"Origin": qa.SITE, "Referer": qa.SITE + "/", "Content-Type": "application/json"}).json()["hits"]["hits"]
-        for h in hits[:PER_GROUP]:
+        got = 0
+        for h in hits:
             l = qa.parse_house(h["_source"], biz)
-            if l:
+            if l and l.id not in seen and got < PER_GROUP + 1:
+                seen.add(l.id); got += 1
                 out.append((l, l.furnished, ["https://www.quintoandar.com.br/img/xlg/" + n for n in h["_source"].get("imageList") or []]))
     return out
 
