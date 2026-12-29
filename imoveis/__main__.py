@@ -126,7 +126,8 @@ def now_sp() -> datetime:
 
 
 def digest_add(state: dict, day: str, kind: str, l: Listing, gap=None, old: float | None = None,
-               tags: list | None = None, listed: bool = True, auction: dict | None = None) -> None:
+               tags: list | None = None, listed: bool = True, auction: dict | None = None,
+               furnished: bool = False) -> None:
     """Guarda um evento de compra para o resumo do dia (compacto; uma entrada por imóvel e tipo)."""
     items = state.setdefault("digest", {}).setdefault(day, [])
     if any(x["key"] == l.key and x["kind"] == kind for x in items):
@@ -135,7 +136,8 @@ def digest_add(state: dict, day: str, kind: str, l: Listing, gap=None, old: floa
                   "price": l.ref_price, "old": old, "url": l.url, "addr": l.address or l.title, "bedrooms": l.bedrooms,
                   "source": l.source, "pct": round(gap.pct, 4) if gap else None, "scope": gap.scope if gap else None,
                   "median": round(gap.median) if gap else None, "tags": tags or [], "listed": listed,
-                  **({"auction": auction} if auction else {})})
+                  **({"auction": auction} if auction else {}),
+                  **({"furnished": True} if furnished else {})})
 
 
 def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list[tuple[str, str]]]:
@@ -145,6 +147,9 @@ def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list
     items = [x for x in items if x.get("business") != "leilao"]
     # Critério de área vigente na hora do envio (o resumo acumula o dia; o limite pode ter mudado no meio)
     items = [x for x in items if not x.get("area") or x["area"] >= cfg.alert_area(x.get("business") or "venda")]
+    # Idem para a mobília: o que entrou no resumo antes da regra também é filtrado
+    items = [x for x in items if x.get("business") not in cfg.furnished_only or x.get("furnished")
+             or any("mobília" in t or "mobiliado" in t for t in x.get("tags") or [])]
     new = [x for x in items if x["kind"] == "novo"]
     drops = [x for x in items if x["kind"] == "queda"]
     lim = -(cfg.bargain_pct or 0) / 100
@@ -155,7 +160,7 @@ def digest_messages(day: str, items: list[dict], cfg: Config) -> tuple[str, list
         by_nb[x["nb"]] = by_nb.get(x["nb"], 0) + 1
     cap = f", até {brl(cfg.max_sale)}" if cfg.max_sale else ""
     head = (f"{len(new)} anúncio{'s' if len(new) != 1 else ''} novo{'s' if len(new) != 1 else ''} de compra "
-            f"({cfg.alert_area('venda'):.0f} m² ou mais{cap})" + (": " + " · ".join(f"{k} {v}" for k, v in sorted(by_nb.items(), key=lambda kv: -kv[1])) if new else "."))
+            f"({cfg.alert_area('venda'):.0f} m² ou mais{', mobiliados' if 'venda' in cfg.furnished_only else ''}{cap})" + (": " + " · ".join(f"{k} {v}" for k, v in sorted(by_nb.items(), key=lambda kv: -kv[1])) if new else "."))
     ppms = sorted(x["price"] / x["area"] for x in new if x["price"] and x["area"])
     if ppms:
         head += f"\nR$/m² mediano dos novos: {brl(ppms[len(ppms) // 2])}."
@@ -406,20 +411,30 @@ def run(dry_run: bool = False) -> int:
     # nos critérios e pelos mais recentes. Tudo antes dos envios: se o tempo do job estourar, nada foi avisado nem gravado.
     current = [l for ls in results.values() for l in ls]
     analyzer = mobilia.Analyzer(Http(0, 0))
-    if not dry_run and cfg.highlight_kinds and "mobiliado" in cfg.highlight_kinds:
+    if not dry_run and (cfg.furnished_only or "mobiliado" in (cfg.highlight_kinds or ())):
         left = lambda cap: max(0, min(cap, PHOTOS_UNTIL_S - (time.time() - t0)))
         analyzer.run([l for l in new_items + [x[0] for x in drops + bargains] if alertable(l)], left(PHOTOS_NEW_S))
         backlog = sorted((l for l in current if cfg.in_budget(l)), key=lambda l: state["seen"][l.key]["first_seen"], reverse=True)
         analyzer.run(sorted(backlog, key=lambda l: not alertable(l)), left(PHOTOS_BACKLOG_S))
     analyzer.apply(current)
-    if cfg.highlight or cfg.park_max_m:
+    furnished = set()
+    if cfg.highlight or cfg.park_max_m or cfg.furnished_only:
         cand = {l.key: l for l in [l for l in new_items if alertable(l)] + [x[0] for x in drops + bargains if alertable(x[0])]}
         http_d = Http(1.0, 2.0)
         for i, l in enumerate(cand.values()):
-            text = details.fetch_description(http_d, l) if cfg.highlight and i < 20 and not dry_run else None
+            text = details.fetch_description(http_d, l) if (cfg.highlight or cfg.furnished_only) and i < 20 and not dry_run else None
             tags = details.highlights(l, text, cfg.park_max_m, cfg.highlight_kinds)
             if tags:   # lazer do prédio só acompanha quem já tem destaque
                 stars[l.key] = tags + details.extras(l, text, cfg.highlight_kinds)
+            if details.furnished(l, text):
+                furnished.add(l.key)
+    if cfg.furnished_only:
+        keep = lambda l: l.business not in cfg.furnished_only or l.key in furnished
+        for l in new_items:   # fotos ainda não vistas (falha ou falta de tempo): volta a ser novo na próxima coleta, para não se perder
+            if alertable(l) and not keep(l) and l.photos and mobilia.unit(l.key) not in analyzer.cache:
+                del state["seen"][l.key]
+        new_items = [l for l in new_items if keep(l)]
+        drops, bargains = [x for x in drops if keep(x[0])], [x for x in bargains if keep(x[0])]
     passes_new = lambda l: not cfg.new_require_highlight or l.key in stars or l.business == "leilao"   # leilão não exige destaque
     has_auction = any(l.business == "leilao" for l in new_items + [x[0] for x in drops])
     itbi_ix = leilao.ItbiIndex() if has_auction else None
@@ -439,14 +454,16 @@ def run(dry_run: bool = False) -> int:
         for l in new_items:   # todos os novos nos filtros entram na contagem; só os com destaque são listados
             if l.business in cfg.digest and big(l):
                 g = gap_of.get(l.key) or (market.gap(l.to_dict()) if cfg.bargain_pct else None)
-                digest_add(state, day, "novo", l, g, tags=stars.get(l.key, []), listed=passes_new(l), auction=auction_of(l))
+                digest_add(state, day, "novo", l, g, tags=stars.get(l.key, []), listed=passes_new(l), auction=auction_of(l),
+                           furnished=l.key in furnished)
         for l, g, old in bargains:
             if l.business in cfg.digest and big(l):
-                digest_add(state, day, "novo" if old is None else "queda", l, g, old, tags=stars.get(l.key, []))
+                digest_add(state, day, "novo" if old is None else "queda", l, g, old, tags=stars.get(l.key, []),
+                           furnished=l.key in furnished)
         for l, old, _ in drops:
             if l.business in cfg.digest and big(l):
                 digest_add(state, day, "queda", l, market.gap(l.to_dict()) if cfg.bargain_pct else None, old,
-                           tags=stars.get(l.key, []), auction=auction_of(l))
+                           tags=stars.get(l.key, []), auction=auction_of(l), furnished=l.key in furnished)
     now_imm = lambda l: l.business in cfg.immediate and big(l)
     new_items = [l for l in new_items if now_imm(l) and passes_new(l)]
     drops = [x for x in drops if now_imm(x[0])]

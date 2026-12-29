@@ -132,6 +132,7 @@ class Config:
     highlight: bool = False                # busca a descrição dos avisos imediatos e destaca andar alto / vista livre
     highlight_kinds: tuple | None = None   # destaques escolhidos (details.KINDS); None = conjunto padrão
     new_require_highlight: bool = False    # anúncio novo só avisa com pelo menos um destaque
+    furnished_only: tuple = ()             # negócios em que só mobiliado (anúncio ou fotos) avisa e aparece no painel
     auction_min_area: float | None = None  # área mínima dos avisos de leilão (None = a dos avisos)
     auction_costs: dict = field(default_factory=lambda: {"comissao_pct": 5, "itbi_pct": 3, "registro_pct": 1})
     park_max_m: float = 0                  # destaque "perto do parque": distância máxima até a borda (0 = desligado)
@@ -204,6 +205,7 @@ class Config:
             highlight=bool(kinds or (raw.get("avisos") or {}).get("destacar_andar_alto_vista", False)),
             highlight_kinds=tuple(kinds) if kinds is not None else None,
             new_require_highlight=bool((raw.get("avisos") or {}).get("novos_so_com_destaque", False)),
+            furnished_only=tuple(norm(b) for b in raw.get("so_mobiliados") or []),
             auction_min_area=(raw.get("leiloes") or {}).get("area_minima_m2"),
             auction_costs={"comissao_pct": 5, "itbi_pct": 3, "registro_pct": 1, **((raw.get("leiloes") or {}).get("custos") or {})},
             park_max_m=float((raw.get("avisos") or {}).get("perto_de_parque_m") or 0),

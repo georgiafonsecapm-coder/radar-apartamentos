@@ -15,6 +15,10 @@ tipos: [apartamento]
 # Comprar e/ou alugar
 negocios: [venda, aluguel]
 
+# Negócios em que só interessa apartamento mobiliado, segundo o anúncio ou as fotos: vale para todos os avisos (novos,
+# quedas e abaixo da mediana) e para o painel. Vazio ou em dúvida não entra. [] = desligado; ex.: [aluguel, venda].
+so_mobiliados: [aluguel]
+
 # Orçamento (null = sem limite). Vale para os AVISOS; o painel mostra o mercado inteiro (filtro "Só no orçamento").
 # Aluguel: valor total mensal (aluguel + condomínio + IPTU quando disponível).
 preco_max_venda: 3000000
