@@ -6,6 +6,7 @@ import sys
 
 from ..common import Config, Listing, dump_debug, iter_dicts, next_data, norm, slug, to_float
 from ..http import Http
+from ..mobilia import pick
 
 API = "https://apigw.prod.quintoandar.com.br/house-listing-search/v2/search/list"
 SITE = "https://www.quintoandar.com.br"
@@ -33,7 +34,7 @@ DEFAULT_VIEWPORT = {"north": -23.565, "south": -23.605, "east": -46.655, "west":
 FIELDS = [
     "id", "area", "rentPrice", "totalCost", "salePrice", "condoIptu", "address", "regionName",
     "type", "forRent", "forSale", "bedrooms", "parkingSpaces", "neighbourhood", "location", "amenities",
-    "installations",
+    "installations", "imageList",
 ]
 
 
@@ -86,6 +87,7 @@ def parse_house(h: dict, business: str) -> Listing | None:
         air_conditioning=True if "AR_CONDICIONADO" in (h.get("amenities") or []) else None,
         free_view=True if "VISTA_LIVRE" in (h.get("amenities") or []) else None,
         furnished=True if len(FURNITURE & set(h.get("amenities") or [])) >= 2 else None,
+        photos=pick([f"{SITE}/img/xlg/{n}" for n in h.get("imageList") or [] if isinstance(n, str)]),
         **_leisure(set(h.get("amenities") or []), set(h.get("installations") or [])),
     )
 
@@ -121,7 +123,7 @@ def _body(cfg: Config, business: str, offset: int, page_size: int, neighborhood:
     lat = (vp["north"] + vp["south"]) / 2
     lng = (vp["east"] + vp["west"]) / 2
     return {
-        "context": {"mapShowing": True, "listShowing": True, "numPhotos": 1, "isSSR": False},
+        "context": {"mapShowing": True, "listShowing": True, "numPhotos": 20, "isSSR": False},
         "filters": {
             "businessContext": BUSINESS[business],
             "location": {"coordinate": {"lat": lat, "lng": lng}, "viewport": vp,

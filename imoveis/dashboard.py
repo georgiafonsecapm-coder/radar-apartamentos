@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from statistics import median
 
 from .common import ROOT, Config, Listing, norm
-from . import dedupe
+from . import dedupe, mobilia
 
 CATALOG = ROOT / "data" / "catalogo.json"     # último retrato conhecido de cada anúncio
 HISTORY = ROOT / "data" / "historico.json"    # um retrato agregado por dia
@@ -46,6 +46,7 @@ SOURCE_INFO = {
 # Registre aqui mudanças que tornem dias diferentes não comparáveis (bairro incluído, fonte nova etc.).
 METHOD_NOTES: list[tuple[str, str]] = [
     ("2026-12-29", "Vila Olímpia incluída; totais somados não são comparáveis com os dias anteriores."),
+    ("2026-12-29", "Mobília passa a ser vista também nas fotos (análise automática); os anúncios que já estavam no ar são analisados aos poucos."),
 ]
 
 
@@ -125,6 +126,11 @@ def group(rows: list[dict]) -> tuple[list[dict], dict]:
     for k, items in groups.items():
         items.sort(key=lambda r: (not r["active"], r["first_seen"]))
         rep, rest = items[0], items[1:]
+        # Mobília: cópias do mesmo imóvel se completam (um portal informa, o outro só tem as fotos)
+        seen_in = next((r for r in items if r.get("photo_furnished")), {})
+        rep = {**rep, "furnished": rep.get("furnished") or next((True for r in items if r.get("furnished")), None),
+               "photo_furnished": seen_in.get("photo_furnished"), "photo_good": seen_in.get("photo_good"),
+               "photo_checked": any(r.get("photo_checked") for r in items)}
         if rest:
             first = min(items, key=lambda r: r["first_seen"])
             rep = {**rep, "first_seen": first["first_seen"], "initial": first["initial"], "active": any(r["active"] for r in items),
@@ -152,6 +158,7 @@ def build(cfg: Config, state: dict, results: dict[str, list[Listing]], errors: d
                and (norm(v.get("neighborhood")) in nbs or cfg.in_area_point(v.get("lat"), v.get("lon")))}
 
     last_ok = state.get("last_ok", {})
+    checked = _load(mobilia.CACHE, {})
     rows = []
     for key, d in catalog.items():
         s = state["seen"][key]
@@ -159,7 +166,7 @@ def build(cfg: Config, state: dict, results: dict[str, list[Listing]], errors: d
         ok = last_ok.get(d["source"])
         limit = GONE_AFTER_BY_SOURCE.get(d["source"], GONE_AFTER_SECONDS)
         active = bool(ok) and _ts(ok) - _ts(s["last_seen"]) <= limit
-        d = {**d, "neighborhood": (d.get("neighborhood") or "").strip()}
+        d = {**d, "neighborhood": cfg.canonical_nb(d.get("neighborhood")), "photo_checked": mobilia.unit(key) in checked}
         rows.append({
             **d,
             "key": key,

@@ -12,3 +12,11 @@ def no_network_focus(monkeypatch):
             return None
 
     monkeypatch.setattr(app, "macro", Stub)
+
+
+@pytest.fixture(autouse=True)
+def mobilia_isolada(tmp_path, monkeypatch):
+    """Nenhum teste lê nem grava o resultado real da análise de fotos."""
+    from imoveis import mobilia
+
+    monkeypatch.setattr(mobilia, "CACHE", tmp_path / "mobilia.json")

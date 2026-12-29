@@ -54,11 +54,17 @@ FURNISHED_GOOD = re.compile(r"\b(finamente|ricamente|luxuosamente|elegantemente|
 
 
 def furnished(l: Listing, text: str | None) -> str | None:
-    """'mobiliado' (portal ou descrição), com o aviso de que o anúncio elogia a mobília ou o projeto, se for o caso."""
+    """Texto do destaque de mobília, cruzando o anúncio (portal ou descrição) com as fotos (mobilia.py). Fotos de apartamento
+    vazio derrubam a marca do anúncio; móveis só nas fotos pedem confirmação, porque podem ser do morador atual."""
     said = any(not FURNISHED_NEG.search(text[max(0, m.start() - 45):m.start()]) for m in FURNISHED.finditer(text or ""))
-    if not (l.furnished or said):
+    if l.photo_furnished == "vazio":
         return None
-    return "mobiliado (anúncio cita mobília ou projeto de bom padrão)" if FURNISHED_GOOD.search(text or "") else "mobiliado"
+    good = " que aparenta ser boa" if l.photo_good else ""
+    if not (l.furnished or said):
+        return f"fotos com mobília{good}, confirmar com o corretor se fica" if l.photo_furnished else None
+    notes = [n for n in (l.photo_furnished and f"fotos mostram mobília{good}",
+                         FURNISHED_GOOD.search(text or "") and "anúncio cita mobília ou projeto de bom padrão") if n]
+    return "mobiliado" + (f" ({'; '.join(notes)})" if notes else "")
 
 
 def mentions(text: str | None, pat: re.Pattern) -> bool:
