@@ -9096,7 +9096,14 @@
 "zap:2929510650": {
 "r": "vazio"
 },
+"zap:2929516642": {
+"r": "vazio"
+},
 "zap:2929516819": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929518022": {
 "r": "mobiliado",
 "boa": false
 }
