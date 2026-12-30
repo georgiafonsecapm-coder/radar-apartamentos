@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 30/12/2026 15:29 UTC · 2537 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 30/12/2026 15:44 UTC · 2538 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1409)
 
@@ -1416,7 +1416,7 @@ Atualizado em 30/12/2026 15:29 UTC · 2537 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 131 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894544012/comprar) |
 | Vila Nova Conceição | 125 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635323/comprar) |
 
-## Aluguel (1128)
+## Aluguel (1129)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -2434,7 +2434,6 @@ Atualizado em 30/12/2026 15:29 UTC · 2537 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 150 m² | R$ 26.500/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-cobertura-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-150m2-id-2927553576/) |
 | Vila Nova Conceição | 252 m² | R$ 26.500/mês | 4 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-academia-vila-nova-conceicao-zona-sul-sao-paulo-sp-252m2-id-2921933741/) |
 | Vila Nova Conceição | 134 m² | R$ 26.500/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-134m2-id-2920473970/) |
-| Vila Nova Conceição | 135 m² | R$ 26.500/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-135m2-id-2929215935/) |
 | Vila Nova Conceição | 166 m² | R$ 26.608/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895363623) |
 | Vila Nova Conceição | 134 m² | R$ 26.630/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-flat-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-134m2-id-2923575251/) |
 | Itaim Bibi | 156 m² | R$ 26.642/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895778149) |
@@ -2456,6 +2455,7 @@ Atualizado em 30/12/2026 15:29 UTC · 2537 anúncios. Orçamento: compra até R$
 | Vila Nova Conceição | 134 m² | R$ 27.500/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-134m2-id-2919590800/) |
 | Vila Nova Conceição | 157 m² | R$ 27.550/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-157m2-id-2927627242/) |
 | Vila Nova Conceição | 165 m² | R$ 27.563/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895850095) |
+| Vila Nova Conceição | 134 m² | R$ 27.590/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-churrasqueira-vila-nova-conceicao-zona-sul-sao-paulo-sp-134m2-id-2929554620/) |
 | Vila Olímpia | 109 m² | R$ 27.595/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-109m2-id-2923414576/) |
 | Vila Nova Conceição | 162 m² | R$ 27.600/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-162m2-id-2927627719/) |
 | Vila Nova Conceição | 162 m² | R$ 27.600/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-162m2-id-2921747445/) |
@@ -2484,6 +2484,7 @@ Atualizado em 30/12/2026 15:29 UTC · 2537 anúncios. Orçamento: compra até R$
 | Vila Nova Conceição | 156 m² | R$ 28.118/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-156m2-id-2926007723/) |
 | Vila Nova Conceição | 179 m² | R$ 28.136/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-lavanderia-coletiva-vila-nova-conceicao-zona-sul-sao-paulo-sp-179m2-id-2919958497/) |
 | Vila Nova Conceição | 160 m² | R$ 28.142/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2920391335/) |
+| Vila Nova Conceição | 160 m² | R$ 28.142/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2926219314/) |
 | Vila Nova Conceição | 160 m² | R$ 28.143/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-cobertura-2-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2927413101/) |
 | Vila Nova Conceição | 160 m² | R$ 28.143/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2924541076/) |
 | Vila Nova Conceição | 160 m² | R$ 28.143/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2919750054/) |
