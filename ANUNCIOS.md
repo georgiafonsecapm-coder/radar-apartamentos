@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 30/12/2026 22:14 UTC · 2525 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 30/12/2026 22:29 UTC · 2526 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1403)
 
@@ -1410,7 +1410,7 @@ Atualizado em 30/12/2026 22:14 UTC · 2525 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 131 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894544012/comprar) |
 | Vila Nova Conceição | 125 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635323/comprar) |
 
-## Aluguel (1122)
+## Aluguel (1123)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -1420,6 +1420,7 @@ Atualizado em 30/12/2026 22:14 UTC · 2525 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 100 m² | R$ 5.915/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-vila-olimpia-zona-sul-sao-paulo-sp-100m2-id-2927694766/) |
 | Vila Olímpia | 100 m² | R$ 6.200/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-vila-olimpia-zona-sul-sao-paulo-sp-100m2-id-2923083421/) |
 | Vila Olímpia | 128 m² | R$ 6.345/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895326180) |
+| Vila Olímpia | 110 m² | R$ 6.416/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893454134) |
 | Itaim Bibi | 105 m² | R$ 6.600/mês | 1 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-1-quarto-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-105m2-id-2924345158/) |
 | Itaim Bibi | 103 m² | R$ 6.650/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-103m2-id-2925124523/) |
 | Vila Olímpia | 100 m² | R$ 6.677/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894123926) |
