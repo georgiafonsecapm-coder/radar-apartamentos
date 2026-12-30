@@ -9143,8 +9143,29 @@
 "r": "mobiliado",
 "boa": true
 },
+"zap:2929537498": {
+"r": "incerto"
+},
 "zap:2929537539": {
 "r": "mobiliado",
 "boa": false
+},
+"zap:2929538658": {
+"r": "mobiliado",
+"boa": true
+},
+"zap:2929540074": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929540933": {
+"r": "incerto"
+},
+"zap:2929541329": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929541470": {
+"r": "incerto"
 }
 }
