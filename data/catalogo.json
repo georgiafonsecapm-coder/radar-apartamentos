@@ -109002,7 +109002,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 8534.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-187m2-id-2924296030/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-playground-itaim-bibi-zona-sul-sao-paulo-sp-187m2-id-2924296030/"
  },
  "zap:aluguel:2924296037": {
   "address": "Rua Silva Correia",
@@ -128381,7 +128381,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 30998.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-140m2-id-2926319431/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-jardim-vila-nova-conceicao-zona-sul-sao-paulo-sp-140m2-id-2926319431/"
  },
  "zap:aluguel:2926322921": {
   "address": "Rua Diogo Jácome 954",
@@ -148134,6 +148134,38 @@
   "title": "",
   "total_monthly": 14749.0,
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-churrasqueira-vila-olimpia-zona-sul-sao-paulo-sp-120m2-id-2929446158/"
+ },
+ "zap:aluguel:2929479315": {
+  "address": "Rua João Lourenço",
+  "air_conditioning": true,
+  "appraisal": null,
+  "area": 166.0,
+  "auction_kind": null,
+  "bbq": null,
+  "bedrooms": 3,
+  "business": "aluguel",
+  "condo": 4200.0,
+  "extra": "",
+  "financing": null,
+  "floor": null,
+  "free_view": null,
+  "furnished": true,
+  "geo_approx": true,
+  "id": "2929479315",
+  "lat": -23.591,
+  "lon": -46.666,
+  "neighborhood": "Vila Nova Conceição",
+  "occupied": null,
+  "parking": 3,
+  "photo_furnished": "mobiliado",
+  "photo_good": null,
+  "pool": "predio",
+  "price": 19500.0,
+  "rounds": null,
+  "source": "zap",
+  "title": "",
+  "total_monthly": 23700.0,
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-166m2-id-2929479315/"
  },
  "zap:venda:2770656715": {
   "address": "Rua Doutor Renato Paes de Barros",
@@ -256421,7 +256453,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-162m2-id-2926646338/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-jardim-itaim-bibi-zona-sul-sao-paulo-sp-162m2-id-2926646338/"
  },
  "zap:venda:2926647523": {
   "address": "Rua Doutor Renato Paes de Barros 56",
@@ -256453,7 +256485,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-138m2-id-2926647523/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-ar-condicionado-itaim-bibi-zona-sul-sao-paulo-sp-138m2-id-2926647523/"
  },
  "zap:venda:2926648825": {
   "address": "Rua Itacema 380",
@@ -256485,7 +256517,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-101m2-id-2926648825/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-salao-de-jogos-itaim-bibi-zona-sul-sao-paulo-sp-101m2-id-2926648825/"
  },
  "zap:venda:2926659645": {
   "address": "Avenida Hélio Pellegrino",
@@ -319418,8 +319450,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2927878323",
-  "lat": -23.601,
-  "lon": -46.68,
+  "lat": -23.6,
+  "lon": -46.682,
   "neighborhood": "Vila Olímpia",
   "occupied": null,
   "parking": 3,
