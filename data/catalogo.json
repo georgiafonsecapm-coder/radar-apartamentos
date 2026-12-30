@@ -9817,7 +9817,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 23962.0,
+  "total_monthly": 22923.0,
   "url": "https://www.quintoandar.com.br/imovel/895918147"
  },
  "quintoandar:aluguel:895918926": {
@@ -148280,6 +148280,7 @@
   "financing": null,
   "floor": null,
   "free_view": null,
+  "furnished": null,
   "geo_approx": true,
   "id": "2928894462",
   "lat": -23.579,
@@ -148287,6 +148288,8 @@
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 2,
+  "photo_furnished": "mobiliado",
+  "photo_good": null,
   "pool": null,
   "price": 7500.0,
   "rounds": null,
