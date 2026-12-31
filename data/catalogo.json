@@ -1357,7 +1357,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 10281.0,
+  "total_monthly": 10073.0,
   "url": "https://www.quintoandar.com.br/imovel/893619289"
  },
  "quintoandar:aluguel:893632332": {
@@ -77226,12 +77226,12 @@
   "photo_furnished": "mobiliado",
   "photo_good": null,
   "pool": null,
-  "price": 2189010.0,
+  "price": 2189350.0,
   "rounds": null,
   "source": "vivareal",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.vivareal.com.br/imovel/apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-com-garagem-169m2-venda-RS2189010-id-2929438316/"
+  "url": "https://www.vivareal.com.br/imovel/apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-com-garagem-169m2-venda-RS2189350-id-2929438316/"
  },
  "vivareal:venda:2929442330": {
   "address": "Rua do Rocio 450",
@@ -106433,7 +106433,7 @@
   "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-120m2-id-2924356342/"
  },
  "zap:aluguel:2924362589": {
-  "address": "Rua Doutor Renato Paes de Barros 98",
+  "address": "Rua Doutor Renato Paes de Barros",
   "air_conditioning": null,
   "appraisal": null,
   "area": 150.0,
@@ -106449,8 +106449,8 @@
   "furnished": true,
   "geo_approx": true,
   "id": "2924362589",
-  "lat": -23.579,
-  "lon": -46.675,
+  "lat": -23.581,
+  "lon": -46.674,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 3,
@@ -228978,7 +228978,7 @@
   "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-135m2-id-2925825401/"
  },
  "zap:venda:2925826650": {
-  "address": "Rua Brás Cardoso 109",
+  "address": "Rua Brás Cardoso",
   "air_conditioning": null,
   "appraisal": null,
   "area": 237.0,
@@ -228995,7 +228995,7 @@
   "geo_approx": true,
   "id": "2925826650",
   "lat": -23.593,
-  "lon": -46.666,
+  "lon": -46.669,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 4,
@@ -229007,7 +229007,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-lavabo-vila-nova-conceicao-zona-sul-sao-paulo-sp-237m2-id-2925826650/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-varanda-vila-nova-conceicao-zona-sul-sao-paulo-sp-237m2-id-2925826650/"
  },
  "zap:venda:2925827015": {
   "address": "Rua Itacema",
@@ -233251,7 +233251,7 @@
   "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-105m2-id-2925970164/"
  },
  "zap:venda:2925973618": {
-  "address": "Avenida Doutor Cardoso de Melo 96",
+  "address": "Avenida Doutor Cardoso de Melo",
   "air_conditioning": null,
   "appraisal": null,
   "area": 210.0,
@@ -233267,8 +233267,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2925973618",
-  "lat": -23.602,
-  "lon": -46.675,
+  "lat": -23.599,
+  "lon": -46.683,
   "neighborhood": "Vila Olímpia",
   "occupied": null,
   "parking": 3,
@@ -233280,7 +233280,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-varanda-vila-olimpia-zona-sul-sao-paulo-sp-210m2-id-2925973618/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-varanda-gourmet-vila-olimpia-zona-sul-sao-paulo-sp-210m2-id-2925973618/"
  },
  "zap:venda:2925975407": {
   "address": "Rua Doutor Renato Paes de Barros 287",
@@ -314032,8 +314032,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2927940042",
-  "lat": -23.596,
-  "lon": -46.676,
+  "lat": -23.595,
+  "lon": -46.675,
   "neighborhood": "Vila Olímpia",
   "occupied": null,
   "parking": 1,
@@ -322058,7 +322058,7 @@
   "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-395m2-id-2928194210/"
  },
  "zap:venda:2928198039": {
-  "address": "Rua Diogo Jácome 102",
+  "address": "Rua Diogo Jácome",
   "air_conditioning": null,
   "appraisal": null,
   "area": 104.0,
@@ -322074,8 +322074,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2928198039",
-  "lat": -23.592,
-  "lon": -46.665,
+  "lat": -23.594,
+  "lon": -46.666,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 2,
@@ -342903,7 +342903,7 @@
   "geo_approx": true,
   "id": "2929234915",
   "lat": -23.579,
-  "lon": -46.674,
+  "lon": -46.673,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 0,
@@ -353368,7 +353368,7 @@
   "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-240m2-id-2929591323/"
  },
  "zap:venda:2929599730": {
-  "address": "Rua Oscar Pereira da Silva 104",
+  "address": "Rua Oscar Pereira da Silva",
   "air_conditioning": null,
   "appraisal": null,
   "area": 230.0,
@@ -353384,7 +353384,7 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2929599730",
-  "lat": -23.582,
+  "lat": -23.583,
   "lon": -46.671,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
@@ -353397,10 +353397,10 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-lavabo-itaim-bibi-zona-sul-sao-paulo-sp-230m2-id-2929599730/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-varanda-itaim-bibi-zona-sul-sao-paulo-sp-230m2-id-2929599730/"
  },
  "zap:venda:2929599732": {
-  "address": "Rua Doutor Renato Paes de Barros 75",
+  "address": "Rua Doutor Renato Paes de Barros",
   "air_conditioning": null,
   "appraisal": null,
   "area": 210.0,
@@ -353416,7 +353416,7 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2929599732",
-  "lat": -23.579,
+  "lat": -23.581,
   "lon": -46.674,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
