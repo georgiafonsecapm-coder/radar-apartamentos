@@ -1136,5 +1136,41 @@
     "price": 2900000
    }
   }
+ },
+ {
+  "date": "2026-12-31",
+  "rent_basis": "total",
+  "groups": {
+   "aluguel|Vila Nova Conceição": {
+    "n": 584,
+    "ppm2": 164.2,
+    "price": 24000
+   },
+   "aluguel|Itaim Bibi": {
+    "n": 541,
+    "ppm2": 123.81,
+    "price": 16125
+   },
+   "venda|Vila Nova Conceição": {
+    "n": 1219,
+    "ppm2": 27487.92,
+    "price": 5390000
+   },
+   "venda|Itaim Bibi": {
+    "n": 1534,
+    "ppm2": 18936.06,
+    "price": 3200000
+   },
+   "aluguel|Vila Olímpia": {
+    "n": 272,
+    "ppm2": 143.18,
+    "price": 15500
+   },
+   "venda|Vila Olímpia": {
+    "n": 859,
+    "ppm2": 20915.49,
+    "price": 2900000
+   }
+  }
  }
 ]
