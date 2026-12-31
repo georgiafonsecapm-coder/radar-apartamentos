@@ -1142,7 +1142,7 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Vila Nova Conceição": {
-    "n": 585,
+    "n": 589,
     "ppm2": 164.16,
     "price": 24000
    },
