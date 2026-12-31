@@ -1700,7 +1700,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Vila Olímpia",
-  "total_monthly": 13192.0,
+  "total_monthly": 14317.0,
   "url": "https://www.quintoandar.com.br/imovel/893926457"
  },
  "quintoandar:aluguel:893948819": {
@@ -145010,8 +145010,8 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2929215935",
-  "lat": -23.591,
-  "lon": -46.675,
+  "lat": -23.595,
+  "lon": -46.674,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 2,
