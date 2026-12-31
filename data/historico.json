@@ -1152,7 +1152,7 @@
     "price": 24000
    },
    "venda|Vila Nova Conceição": {
-    "n": 1221,
+    "n": 1222,
     "ppm2": 27522.94,
     "price": 5400000
    },
@@ -1161,15 +1161,15 @@
     "ppm2": 18947.37,
     "price": 3200000
    },
-   "aluguel|Vila Olímpia": {
-    "n": 274,
-    "ppm2": 143.62,
-    "price": 15800
-   },
    "venda|Vila Olímpia": {
     "n": 829,
     "ppm2": 21200.0,
     "price": 2979030
+   },
+   "aluguel|Vila Olímpia": {
+    "n": 274,
+    "ppm2": 143.62,
+    "price": 15800
    }
   }
  }
