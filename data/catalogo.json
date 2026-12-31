@@ -57230,6 +57230,7 @@
   "financing": null,
   "floor": null,
   "free_view": null,
+  "furnished": null,
   "geo_approx": false,
   "id": "2927960844",
   "lat": -23.580304,
@@ -57237,6 +57238,8 @@
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 1,
+  "photo_furnished": "vazio",
+  "photo_good": null,
   "pool": null,
   "price": 16000.0,
   "rounds": null,
@@ -258204,7 +258207,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-elevador-itaim-bibi-zona-sul-sao-paulo-sp-100m2-id-2927356135/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-armario-embutido-itaim-bibi-zona-sul-sao-paulo-sp-100m2-id-2927356135/"
  },
  "zap:venda:2927357539": {
   "address": "",
@@ -347414,7 +347417,7 @@
   "furnished": null,
   "geo_approx": true,
   "id": "2929537841",
-  "lat": -23.579,
+  "lat": -23.583,
   "lon": -46.676,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
