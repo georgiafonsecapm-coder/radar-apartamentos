@@ -7207,7 +7207,7 @@
   "rounds": null,
   "source": "quintoandar",
   "title": "Apartamento em Itaim Bibi",
-  "total_monthly": 14377.0,
+  "total_monthly": 13961.0,
   "url": "https://www.quintoandar.com.br/imovel/895740204"
  },
  "quintoandar:aluguel:895745521": {
@@ -354340,5 +354340,37 @@
   "title": "",
   "total_monthly": null,
   "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-com-churrasqueira-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2929669341/"
+ },
+ "zap:venda:2929679118": {
+  "address": "Rua Doutor Fadlo Haidar 216",
+  "air_conditioning": null,
+  "appraisal": null,
+  "area": 105.0,
+  "auction_kind": null,
+  "bbq": null,
+  "bedrooms": 3,
+  "business": "venda",
+  "condo": 1930.0,
+  "extra": "",
+  "financing": null,
+  "floor": null,
+  "free_view": null,
+  "furnished": null,
+  "geo_approx": false,
+  "id": "2929679118",
+  "lat": -23.596313,
+  "lon": -46.676308,
+  "neighborhood": "Vila Olímpia",
+  "occupied": null,
+  "parking": 2,
+  "photo_furnished": "vazio",
+  "photo_good": null,
+  "pool": "predio",
+  "price": 1350000.0,
+  "rounds": null,
+  "source": "zap",
+  "title": "",
+  "total_monthly": null,
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-105m2-id-2929679118/"
  }
 }
