@@ -1,8 +1,8 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 09:31 UTC · 2524 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 09:46 UTC · 2524 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
-## Venda (1408)
+## Venda (1407)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -1241,7 +1241,6 @@ Atualizado em 01/01/2027 09:31 UTC · 2524 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 172 m² | R$ 2.850.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-172m2-id-2927753402/) |
 | Itaim Bibi | 169 m² | R$ 2.850.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-169m2-id-2927227648/) |
 | Itaim Bibi | 117 m² | R$ 2.850.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-117m2-id-2927032142/) |
-| Itaim Bibi | 120 m² | R$ 2.850.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-120m2-id-2926712295/) |
 | Vila Nova Conceição | 129 m² | R$ 2.850.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635266/comprar) |
 | Itaim Bibi | 117 m² | R$ 2.850.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895849136/comprar) |
 | Itaim Bibi | 173 m² | R$ 2.850.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895809708/comprar) |
@@ -1415,7 +1414,7 @@ Atualizado em 01/01/2027 09:31 UTC · 2524 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 131 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894544012/comprar) |
 | Vila Nova Conceição | 125 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635323/comprar) |
 
-## Aluguel (1116)
+## Aluguel (1117)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -2313,6 +2312,7 @@ Atualizado em 01/01/2027 09:31 UTC · 2524 anúncios. Orçamento: compra até R$
 | Vila Nova Conceição | 169 m² | R$ 23.950/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-169m2-id-2917724376/) |
 | Itaim Bibi | 117 m² | R$ 23.983/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-117m2-id-2924596789/) |
 | Itaim Bibi | 120 m² | R$ 24.000/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-120m2-id-2926119098/) |
+| Vila Nova Conceição | 135 m² | R$ 24.000/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-135m2-id-2927558107/) |
 | Itaim Bibi | 162 m² | R$ 24.042/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-academia-itaim-bibi-zona-sul-sao-paulo-sp-162m2-id-2927569528/) |
 | Vila Nova Conceição | 168 m² | R$ 24.045/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894969313) |
 | Itaim Bibi | 176 m² | R$ 24.050/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-176m2-id-2923499018/) |
