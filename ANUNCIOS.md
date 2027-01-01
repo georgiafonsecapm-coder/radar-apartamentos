@@ -1,13 +1,13 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 14:29 UTC · 2521 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 14:44 UTC · 2521 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1401)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
 | Itaim Bibi | 100 m² | R$ 700.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893670617/comprar) |
-| Itaim Bibi | 101 m² | R$ 715.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-101m2-id-2926934943/) |
+| Itaim Bibi | 101 m² | R$ 707.850 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-itaim-bibi-zona-sul-sao-paulo-sp-101m2-id-2926934943/) |
 | Itaim Bibi | 101 m² | R$ 715.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894899499/comprar) |
 | Vila Nova Conceição | 108 m² | R$ 785.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895769257/comprar) |
 | Itaim Bibi | 123 m² | R$ 800.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895513531/comprar) |
@@ -25,7 +25,7 @@ Atualizado em 01/01/2027 14:29 UTC · 2521 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 110 m² | R$ 850.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/892810607/comprar) |
 | Vila Olímpia | 112 m² | R$ 875.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895710410/comprar) |
 | Vila Olímpia | 106 m² | R$ 878.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895678459/comprar) |
-| Vila Olímpia | 103 m² | R$ 899.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-academia-vila-olimpia-zona-sul-sao-paulo-sp-103m2-id-2927464415/) |
+| Vila Olímpia | 103 m² | R$ 890.010 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-academia-vila-olimpia-zona-sul-sao-paulo-sp-103m2-id-2927464415/) |
 | Vila Olímpia | 103 m² | R$ 899.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894941928/comprar) |
 | Vila Olímpia | 126 m² | R$ 900.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894854632/comprar) |
 | Vila Olímpia | 102 m² | R$ 900.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893630080/comprar) |
