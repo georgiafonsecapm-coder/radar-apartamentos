@@ -1188,9 +1188,9 @@
     "price": 24000
    },
    "venda|Vila Nova Conceição": {
-    "n": 1223,
+    "n": 1225,
     "ppm2": 27522.94,
-    "price": 5390000
+    "price": 5400000
    },
    "venda|Itaim Bibi": {
     "n": 1528,
@@ -1198,9 +1198,9 @@
     "price": 3200000
    },
    "venda|Vila Olímpia": {
-    "n": 834,
-    "ppm2": 21193.75,
-    "price": 2974515
+    "n": 835,
+    "ppm2": 21200.0,
+    "price": 2979030
    },
    "aluguel|Vila Olímpia": {
     "n": 274,
