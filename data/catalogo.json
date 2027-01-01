@@ -138888,8 +138888,8 @@
   "furnished": true,
   "geo_approx": true,
   "id": "2927809120",
-  "lat": -23.578,
-  "lon": -46.673,
+  "lat": -23.578206,
+  "lon": -46.673918,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 1,
@@ -223970,7 +223970,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": null,
-  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-cozinha-vila-nova-conceicao-zona-sul-sao-paulo-sp-128m2-id-2926312522/"
+  "url": "https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-jardim-vila-nova-conceicao-zona-sul-sao-paulo-sp-128m2-id-2926312522/"
  },
  "zap:venda:2926313180": {
   "address": "Rua Tabapuã 529",
@@ -337373,7 +337373,7 @@
   "geo_approx": true,
   "id": "2929600631",
   "lat": -23.591,
-  "lon": -46.672,
+  "lon": -46.671,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 1,
