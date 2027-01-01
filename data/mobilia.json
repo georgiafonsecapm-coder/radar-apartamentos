@@ -8134,6 +8134,10 @@
 "zap:2928485863": {
 "r": "incerto"
 },
+"zap:2928487972": {
+"r": "mobiliado",
+"boa": false
+},
 "zap:2928499724": {
 "r": "vazio"
 },
@@ -9514,6 +9518,10 @@
 "boa": false
 },
 "zap:2929733478": {
+"r": "mobiliado",
+"boa": false
+},
+"zap:2929733740": {
 "r": "mobiliado",
 "boa": false
 },
