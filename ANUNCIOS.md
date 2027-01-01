@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 17:14 UTC · 2522 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 17:28 UTC · 2522 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1401)
 
@@ -2119,7 +2119,7 @@ Atualizado em 01/01/2027 17:14 UTC · 2522 anúncios. Orçamento: compra até R$
 | Vila Nova Conceição | 151 m² | R$ 20.500/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-elevador-vila-nova-conceicao-zona-sul-sao-paulo-sp-151m2-id-2924547108/) |
 | Vila Olímpia | 130 m² | R$ 20.644/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895724909) |
 | Vila Nova Conceição | 157 m² | R$ 20.699/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895716924) |
-| Itaim Bibi | 166 m² | R$ 20.714/mês | 4 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-area-de-servico-itaim-bibi-zona-sul-sao-paulo-sp-166m2-id-2928697494/) |
+| Itaim Bibi | 166 m² | R$ 20.714/mês | 4 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-escritorio-itaim-bibi-zona-sul-sao-paulo-sp-166m2-id-2928697494/) |
 | Vila Nova Conceição | 120 m² | R$ 20.750/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-mobiliado-vila-nova-conceicao-zona-sul-sao-paulo-sp-120m2-id-2924227626/) |
 | Vila Nova Conceição | 105 m² | R$ 20.756/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895216873) |
 | Itaim Bibi | 100 m² | R$ 20.765/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-piscina-itaim-bibi-zona-sul-sao-paulo-sp-100m2-id-2926821632/) |
