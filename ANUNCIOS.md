@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 11:29 UTC · 2528 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 11:44 UTC · 2528 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1409)
 
@@ -16,7 +16,7 @@ Atualizado em 01/01/2027 11:29 UTC · 2528 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 115 m² | R$ 820.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-academia-vila-olimpia-zona-sul-sao-paulo-sp-115m2-id-2926352548/) |
 | Vila Olímpia | 100 m² | R$ 833.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-elevador-vila-olimpia-zona-sul-sao-paulo-sp-100m2-id-2929733116/) |
 | Vila Olímpia | 112 m² | R$ 839.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895095676/comprar) |
-| Vila Olímpia | 112 m² | R$ 842.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-elevador-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2929609626/) |
+| Vila Olímpia | 112 m² | R$ 842.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-com-area-de-servico-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2929609626/) |
 | Vila Olímpia | 112 m² | R$ 845.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2926448625/) |
 | Vila Olímpia | 112 m² | R$ 845.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895926100/comprar) |
 | Vila Olímpia | 110 m² | R$ 848.300 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-churrasqueira-vila-olimpia-zona-sul-sao-paulo-sp-110m2-id-2928236655/) |
