@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 18:44 UTC · 2523 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 18:59 UTC · 2523 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1403)
 
