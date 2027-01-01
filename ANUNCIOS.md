@@ -1,8 +1,8 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 01/01/2027 22:14 UTC · 2521 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 01/01/2027 22:29 UTC · 2519 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
-## Venda (1401)
+## Venda (1399)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -834,7 +834,6 @@ Atualizado em 01/01/2027 22:14 UTC · 2521 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 112 m² | R$ 2.325.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-112m2-id-2929502224/) |
 | Vila Olímpia | 112 m² | R$ 2.325.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893117797/comprar) |
 | Vila Olímpia | 133 m² | R$ 2.335.819 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-cobertura-2-quartos-mobiliado-vila-olimpia-zona-sul-sao-paulo-sp-133m2-id-2924635114/) |
-| Vila Olímpia | 112 m² | R$ 2.336.400 | 3 | vivareal | [abrir](https://www.vivareal.com.br/imovel/apartamento-3-quartos-vila-olimpia-zona-sul-sao-paulo-com-garagem-112m2-venda-RS2336400-id-2929754550/) |
 | Vila Olímpia | 168 m² | R$ 2.340.425 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-com-piscina-vila-olimpia-zona-sul-sao-paulo-sp-168m2-id-2928640858/) |
 | Vila Olímpia | 133 m² | R$ 2.340.430 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895426268/comprar) |
 | Vila Olímpia | 133 m² | R$ 2.340.500 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/893010088/comprar) |
@@ -1281,7 +1280,6 @@ Atualizado em 01/01/2027 22:14 UTC · 2521 anúncios. Orçamento: compra até R$
 | Vila Nova Conceição | 134 m² | R$ 2.940.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-vila-nova-conceicao-zona-sul-sao-paulo-sp-134m2-id-2927911253/) |
 | Itaim Bibi | 158 m² | R$ 2.943.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-158m2-id-2927755857/) |
 | Itaim Bibi | 184 m² | R$ 2.944.000 | 4 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-4-quartos-itaim-bibi-zona-sul-sao-paulo-sp-184m2-id-2927757767/) |
-| Itaim Bibi | 158 m² | R$ 2.944.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-itaim-bibi-zona-sul-sao-paulo-sp-158m2-id-2927756404/) |
 | Itaim Bibi | 160 m² | R$ 2.948.000 | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895350490/comprar) |
 | Itaim Bibi | 129 m² | R$ 2.950.000 | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-2-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-129m2-id-2927623988/) |
 | Itaim Bibi | 145 m² | R$ 2.950.000 | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/venda-apartamento-3-quartos-mobiliado-itaim-bibi-zona-sul-sao-paulo-sp-145m2-id-2927626763/) |
