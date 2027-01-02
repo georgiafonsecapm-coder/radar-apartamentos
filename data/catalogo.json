@@ -92703,7 +92703,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 63500.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-ar-condicionado-itaim-bibi-zona-sul-sao-paulo-sp-276m2-id-2919513568/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-area-de-servico-itaim-bibi-zona-sul-sao-paulo-sp-276m2-id-2919513568/"
  },
  "zap:aluguel:2919520569": {
   "address": "Rua Bueno Brandão",
@@ -141212,7 +141212,7 @@
   "lon": -46.675,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
-  "parking": 0,
+  "parking": 2,
   "photo_furnished": null,
   "photo_good": null,
   "pool": "predio",
