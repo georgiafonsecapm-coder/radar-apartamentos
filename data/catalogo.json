@@ -42295,7 +42295,7 @@
   "parking": 3,
   "photo_furnished": null,
   "photo_good": null,
-  "pool": null,
+  "pool": "predio",
   "price": 6200000.0,
   "rounds": null,
   "source": "quintoandar",
