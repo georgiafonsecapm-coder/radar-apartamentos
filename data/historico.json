@@ -1214,8 +1214,8 @@
   "rent_basis": "total",
   "groups": {
    "aluguel|Vila Olímpia": {
-    "n": 278,
-    "ppm2": 143.62,
+    "n": 277,
+    "ppm2": 144.0,
     "price": 15650
    },
    "aluguel|Itaim Bibi": {
