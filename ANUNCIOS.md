@@ -1,6 +1,6 @@
 # Anúncios atuais dentro dos critérios
 
-Atualizado em 02/01/2027 12:14 UTC · 2526 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
+Atualizado em 02/01/2027 12:29 UTC · 2525 anúncios. Orçamento: compra até R$ 3.000.000, aluguel até R$ 30.000/mês. Critérios em [`config.yaml`](config.yaml).
 
 ## Venda (1410)
 
@@ -1417,7 +1417,7 @@ Atualizado em 02/01/2027 12:14 UTC · 2526 anúncios. Orçamento: compra até R$
 | Itaim Bibi | 131 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894544012/comprar) |
 | Vila Nova Conceição | 125 m² | R$ 3.000.000 | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895635323/comprar) |
 
-## Aluguel (1116)
+## Aluguel (1115)
 
 | Bairro | Área | Preço | Quartos | Fonte | Link |
 |---|---|---|---|---|---|
@@ -1756,7 +1756,6 @@ Atualizado em 02/01/2027 12:14 UTC · 2526 anúncios. Orçamento: compra até R$
 | Vila Olímpia | 124 m² | R$ 15.074/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895475907) |
 | Vila Nova Conceição | 100 m² | R$ 15.091/mês | 1 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895039798) |
 | Vila Nova Conceição | 112 m² | R$ 15.100/mês | 2 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-2-quartos-com-ar-condicionado-vila-nova-conceicao-zona-sul-sao-paulo-sp-112m2-id-2926447343/) |
-| Vila Nova Conceição | 126 m² | R$ 15.100/mês | 3 | zap | [abrir](https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-piscina-vila-nova-conceicao-zona-sul-sao-paulo-sp-126m2-id-2920217342/) |
 | Vila Olímpia | 120 m² | R$ 15.103/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895924681) |
 | Itaim Bibi | 125 m² | R$ 15.128/mês | 2 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/895518145) |
 | Itaim Bibi | 115 m² | R$ 15.171/mês | 3 | quintoandar | [abrir](https://www.quintoandar.com.br/imovel/894493326) |
