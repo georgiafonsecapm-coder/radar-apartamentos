@@ -108886,7 +108886,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 28030.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-varanda-vila-nova-conceicao-zona-sul-sao-paulo-sp-154m2-id-2920389559/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-varanda-gourmet-vila-nova-conceicao-zona-sul-sao-paulo-sp-154m2-id-2920389559/"
  },
  "zap:aluguel:2920390640": {
   "address": "Rua Clodomiro Amazonas 564",
@@ -108918,7 +108918,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 36225.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-2-quartos-com-sala-de-almoco-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2920390640/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-cobertura-2-quartos-com-armario-de-cozinha-vila-nova-conceicao-zona-sul-sao-paulo-sp-160m2-id-2920390640/"
  },
  "zap:aluguel:2920391039": {
   "address": "Rua Bueno Brandão 508",
@@ -109014,7 +109014,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 15200.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-de-cozinha-vila-nova-conceicao-zona-sul-sao-paulo-sp-128m2-id-2920391434/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-cozinha-vila-nova-conceicao-zona-sul-sao-paulo-sp-128m2-id-2920391434/"
  },
  "zap:aluguel:2920473970": {
   "address": "Rua João Cachoeira 1765",
@@ -123816,7 +123816,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 12452.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-armario-de-cozinha-itaim-bibi-zona-sul-sao-paulo-sp-160m2-id-2924511820/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-3-quartos-com-ar-condicionado-itaim-bibi-zona-sul-sao-paulo-sp-160m2-id-2924511820/"
  },
  "zap:aluguel:2924517798": {
   "address": "Rua Urimonduba 130",
@@ -142343,7 +142343,7 @@
   "geo_approx": true,
   "id": "2926817944",
   "lat": -23.591,
-  "lon": -46.678,
+  "lon": -46.679,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 1,
@@ -159923,7 +159923,7 @@
   "source": "zap",
   "title": "",
   "total_monthly": 37334.0,
-  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-ar-condicionado-itaim-bibi-zona-sul-sao-paulo-sp-220m2-id-2928658532/"
+  "url": "https://www.zapimoveis.com.br/imovel/aluguel-apartamento-4-quartos-com-closet-itaim-bibi-zona-sul-sao-paulo-sp-220m2-id-2928658532/"
  },
  "zap:aluguel:2928660322": {
   "address": "Rua Doutor Renato Paes de Barros 322",
@@ -279701,7 +279701,7 @@
   "geo_approx": true,
   "id": "2927114572",
   "lat": -23.593,
-  "lon": -46.68,
+  "lon": -46.681,
   "neighborhood": "Vila Olímpia",
   "occupied": null,
   "parking": 0,
@@ -330724,7 +330724,7 @@
   "geo_approx": true,
   "id": "2927860236",
   "lat": -23.588,
-  "lon": -46.68,
+  "lon": -46.679,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 4,
@@ -361976,7 +361976,7 @@
   "geo_approx": true,
   "id": "2929122537",
   "lat": -23.588,
-  "lon": -46.671,
+  "lon": -46.67,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 3,
@@ -365149,7 +365149,7 @@
   "geo_approx": true,
   "id": "2929253717",
   "lat": -23.58,
-  "lon": -46.671,
+  "lon": -46.672,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 1,
@@ -409434,8 +409434,8 @@
   "furnished": null,
   "geo_approx": false,
   "id": "2929897261",
-  "lat": -23.582381,
-  "lon": -46.674993,
+  "lat": -23.582156,
+  "lon": -46.675913,
   "neighborhood": "Itaim Bibi",
   "occupied": null,
   "parking": 2,
@@ -410363,7 +410363,7 @@
   "geo_approx": true,
   "id": "2929898752",
   "lat": -23.59,
-  "lon": -46.67,
+  "lon": -46.672,
   "neighborhood": "Vila Nova Conceição",
   "occupied": null,
   "parking": 2,
